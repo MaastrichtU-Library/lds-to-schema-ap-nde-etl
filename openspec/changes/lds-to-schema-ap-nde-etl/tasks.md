@@ -3,7 +3,8 @@
 ## 1. Project scaffolding
 
 - [ ] 1.1 Create `pyproject.toml` (Python ≥ 3.12; `rdflib`, `pyyaml`, `pyshacl`; dev: `pytest`) and the `src/lds2apnde/` package with a `lds2apnde` console entry point. Verify that `pip install -e .[dev]` in a venv succeeds and `lds2apnde --help` prints usage
-- [ ] 1.2 Cut test fixtures from `data/sample-data/roman-villas.ttl` into `tests/fixtures/`: items 6343 and 101000 with their labels, a few of their media, the Book resource template, license item 2214, plus a synthetic item with no ARK, one with a literal author and isbn, and one with `@nl`-tagged values. Verify the fixtures parse with rdflib
+- [ ] 1.2 Create the `output/` folder at the repository root with an empty `.gitkeep`, and add `output/*` and `!output/.gitkeep` to `.gitignore` (D17). Verify with `git status` that `output/.gitkeep` shows as untracked and that a dummy file in `output/test-run/` is ignored, then remove the dummy file
+- [ ] 1.3 Cut test fixtures from `data/sample-data/roman-villas.ttl` into `tests/fixtures/`: items 6343 and 101000 with their labels, a few of their media, the Book resource template, license item 2214, plus a synthetic item with no ARK, one with a literal author and isbn, and one with `@nl`-tagged values. Verify the fixtures parse with rdflib
 
 ## 2. Config and loading
 
@@ -30,15 +31,16 @@
 ## 6. Record assembly, output and report
 
 - [ ] 6.1 Assemble records per the D11 mapping (types `CreativeWork` + `Book`, `isPartOf` dataset, `<dataset> a schema:Dataset`, everything else dropped), driven by the config. Verify with a unit test that item 6343's output contains exactly the expected predicates and no `o:*`, `publisher` or literal `isPartOf`
-- [ ] 6.2 Implement output serialization (N-Quads by default, `--format turtle|ntriples|jsonld`, optional named graph) and the CLI wiring (input, output, config, exit codes, missing-input error). Verify with CLI tests via `pytest` that each format is produced and that running twice gives byte-identical N-Quads
-- [ ] 6.3 Implement the CSV run report and the stderr summary, covering every rule listed in the CLI spec. Verify with a test that converting the fixture produces the expected report rows (no-ARK skip, dropped name, default license)
+- [ ] 6.2 Implement output serialization (N-Quads by default, `--format turtle|ntriples|jsonld`, optional named graph) and the CLI wiring (input, config, `--output-dir`, exit codes, missing-input error). Verify with CLI tests via `pytest` that each format is produced and that two runs give two run folders with byte-identical N-Quads
+- [ ] 6.3 Implement the per-run output folder (D17): base folder `./output` or `--output-dir`, created if missing; run folder `YYYY-MM-DD_HHMMSS` from the local start time with `_2`, `_3`, … on collision; dump named `<input stem>.<format ext>`; run folder created only after input and config checks pass; its path printed in the stderr summary. Verify with `pytest` tests that use `tmp_path` as `--output-dir` and a frozen clock: the folder name and file names, the `.nt.gz` → `.ttl` naming, the same-second collision, the created base folder, and no folder on a config error
+- [ ] 6.4 Implement the CSV run report (`report.csv` in the run folder, also written when validation fails) and the stderr summary, covering every rule listed in the CLI spec. Verify with a test that converting the fixture produces the expected report rows in the run folder (no-ARK skip, dropped name, default license)
 
 ## 7. Validation
 
-- [ ] 7.1 Vendor the SCHEMA-AP-NDE SHACL shapes matching v1.11 into `shapes/` with a `VERSION` file (source URL and commit), and implement `--validate` with `pyshacl`, violations in the report and a non-zero exit. Verify with a test that a deliberately broken record (no name) fails and the fixture output passes
+- [ ] 7.1 Vendor the SCHEMA-AP-NDE SHACL shapes matching v1.11 into `shapes/` with a `VERSION` file (source URL and commit), and implement `--validate` with `pyshacl`, violations in the run folder's report and a non-zero exit. Verify with a test that a deliberately broken record (no name) fails, with the dump and report still in its run folder, and that the fixture output passes
 
 ## 8. Documentation and integration
 
-- [ ] 8.1 Write `README.md`: purpose, install, usage, config reference, the decision summary (profile-only, language rule, duplicate rules, license placeholder) and the known limitations (blank-node-corrupted sample, `@en` titles). Verify that the documented commands run as written
-- [ ] 8.2 End-to-end check: convert the full `roman-villas.ttl` with `--validate` and a real `dataset_uri`, confirm the 5 Book records, zero SHACL violations and an understandable run report, and load the N-Quads into a scratch repository in the developer's GraphDB or QLever. This last step is done by the developer, since Claude does not start services
+- [ ] 8.1 Write `README.md`: purpose, install, usage (run from the repository root; results land in `output/<timestamp>/`), config reference, the decision summary (profile-only, language rule, duplicate rules, license placeholder) and the known limitations (blank-node-corrupted sample, `@en` titles). Verify that the documented commands run as written
+- [ ] 8.2 End-to-end check: convert the full `roman-villas.ttl` with `--validate` and a real `dataset_uri`, confirm that a new run folder under `output/` holds the dump and `report.csv`, with the 5 Book records, zero SHACL violations and an understandable run report, and load the N-Quads from that folder into a scratch repository in the developer's GraphDB or QLever. This last step is done by the developer, since Claude does not start services
 - [ ] 8.3 Ask the developer to regenerate the sample dump with the fixed LDS module (`c417421`), rerun 8.2 on it, and decide whether to switch `use_dump_thumbnail_urls` to true

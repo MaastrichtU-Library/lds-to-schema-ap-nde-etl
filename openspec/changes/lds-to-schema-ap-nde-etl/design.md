@@ -150,12 +150,32 @@ Python ≥ 3.12, `rdflib`, `pyyaml`, `pyshacl`; `pytest` for tests; packaged wit
   shapes/          vendored SHACL shapes + VERSION
   tests/           fixtures cut from roman-villas.ttl (items 6343, 101000) + unit tests
   data/            existing docs and sample data
+  output/          one timestamped subfolder per run (D17); only .gitkeep is committed
   openspec/        this change and the specs
 ```
 
 - *Alternatives:* SPARQL CONSTRUCT files as the mapping (rejected: language tagging, license chains and fallbacks become complicated SPARQL, and "config" turns into editing queries); RML/YARRRML (rejected: built for non-RDF sources, and adds tooling).
 
 The per-field value shapes (`lang_literal`, `first_lang_literal`, `joined_lang_literal`, `agent`, `place`, `defined_term`, `property_value`, `date`) are implemented in code. The config selects them by name per field.
+
+### D17. Per-run output folders
+The tool does not take an output file path. Every run creates a new subfolder of a base output folder and writes all its files there:
+
+```
+output/
+  .gitkeep
+  2026-12-01_143005/
+    roman-villas.nq      the converted dump
+    report.csv           the run report
+```
+
+- **Base folder:** `output/` at the repository root, created by this change with a committed `.gitkeep`. The tool resolves it as `./output` relative to the current working directory (the README says to run from the repository root) and creates it if it is missing. `--output-dir <path>` uses a different base folder.
+- **Run folder name:** the local start time of the run as `YYYY-MM-DD_HHMMSS`. It sorts chronologically and has no colons, so it works on every file system. If that folder already exists (two runs in the same second), `_2`, `_3`, … is appended. Existing run folders are never overwritten or deleted.
+- **File names:** the dump is named after the input file, with compression and RDF extensions stripped, plus the extension of the output format (`.nq`, `.ttl`, `.nt`, `.jsonld`). So `roman-villas.ttl` and `roman-villas.nt.gz` both give `roman-villas.nq`. The report is always `report.csv`.
+- **When the folder is created:** only after the input file exists and the config validates. Errors found before that (missing input, bad config, unknown input format) leave no empty run folder behind. Once a run folder exists, the report is always written into it, also when `--validate` finds violations or the conversion fails partway, so every run folder explains itself.
+- **Feedback:** the stderr summary ends with the path of the run folder.
+- **Git:** `.gitignore` gets `output/*` and `!output/.gitkeep`, so the folder exists in a fresh clone but run results are never committed.
+- *Alternatives:* an output file path argument (rejected: easy to overwrite an earlier result, and the report needs a second path); a single fixed `output/` folder that is overwritten (rejected: loses the history of runs that you may want to compare); UTC or ISO 8601 with colons (rejected: colons break on some file systems, and local time is what the developer expects to see).
 
 ### Config sketch (illustrative)
 
@@ -201,7 +221,7 @@ The URL templates above are placeholders and must be checked against the live Om
 
 ## Migration Plan
 
-None needed. This is a new, standalone tool with no deployed predecessor. Rollout means producing an LDS dump, running the ETL with a reviewed config, checking the run report and `--validate` output, then loading the result into GraphDB or QLever. Rollback means not publishing the output.
+None needed. This is a new, standalone tool with no deployed predecessor. Rollout means producing an LDS dump, running the ETL with a reviewed config, checking the run report and `--validate` output in the new run folder under `output/`, then loading the dump from that folder into GraphDB or QLever. Rollback means not publishing the output.
 
 ## Open Questions
 

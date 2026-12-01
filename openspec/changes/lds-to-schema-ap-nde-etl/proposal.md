@@ -13,6 +13,7 @@ The Linked DataSets (LDS) module exports Omeka S datasets as RDF dumps that mirr
 - A YAML config file controls the default language, the dataset URI, template selection, field-to-property mapping, creator typing, license lookup, the default media license and media URL templates.
 - Every Book item is reshaped into a `schema:CreativeWork` + `schema:Book` record with language-tagged literals, Person/Organization/Place/DefinedTerm nodes, `PropertyValue` identifiers, `sdDatePublished`, `isPartOf` the dataset, and `associatedMedia` (ImageObject/MediaObject plus the IIIF manifest).
 - A run report lists every fallback or lossy rule that was applied: skipped items, default licenses, dropped duplicate values and unresolved labels.
+- Each run writes its results into a new timestamped subfolder of an `output/` folder at the repository root (for example `output/2026-12-01_143005/`), which holds both the converted dump and the run report. Earlier runs are never overwritten. The run folders are gitignored.
 - Optional SHACL validation against a vendored, pinned copy of the NDE SHACL shapes.
 - No changes to the LDS module or to the Omeka S stack.
 
@@ -20,7 +21,7 @@ The Linked DataSets (LDS) module exports Omeka S datasets as RDF dumps that mirr
 
 ### New Capabilities
 - `ap-nde-etl/conversion`: transformation rules from an LDS dump to SCHEMA-AP-NDE: item selection, URI rewriting, field mapping, language tagging, duplicate handling, term nodes, URI canonicalisation, identifiers, dates, dataset membership, media and licenses.
-- `ap-nde-etl/cli`: the command-line interface, config file, input/output formats, run report and optional SHACL validation.
+- `ap-nde-etl/cli`: the command-line interface, config file, input/output formats, the per-run output folder, run report and optional SHACL validation.
 
 ### Modified Capabilities
 <!-- none -->
