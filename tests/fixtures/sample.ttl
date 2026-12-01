@@ -1,0 +1,306 @@
+# Test fixture. The first part is cut from data/sample-data/roman-villas.ttl in document order:
+# Book items 6343 and 101000 (first 3 media each, o:thumbnail_urls removed because the sample
+# is blank-node-corrupted), the labels of their values, license item 2214 and three resource
+# template labels. The synthetic part at the end covers edge cases. sample.nt holds the same
+# triples in the same order.
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#id> "6343"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Item> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Book> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#created> "2024-08-14T11:56:19+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#item_set> <https://digitalcollections.library.maastrichtuniversity.nl/api/item_sets/3518> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#item_set> <https://digitalcollections.library.maastrichtuniversity.nl/api/item_sets/72934> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#modified> "2025-11-06T21:20:10+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#primary_media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#resource_class> <https://digitalcollections.library.maastrichtuniversity.nl/api/resource_classes/790> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#resource_template> <https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/3> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#site> <https://digitalcollections.library.maastrichtuniversity.nl/api/sites/27> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://omeka.org/s/vocabs/o#title> "Gerardi Mercatoris Atlas sive cosmographicæ meditationes de fabrica mvndi et fabricati figvra"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://purl.org/dc/terms/identifier> "ark:/27364/d11fcd5"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <http://purl.org/ontology/bibo/shortDescription> "712, [35] pagina's. : Titel gegraveerd; 156 gegraveerde kaarten. ; in-2."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/author> <http://www.wikidata.org/entity/Q6353> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/author> <http://www.wikidata.org/entity/Q454603> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/bookEdition> "Editio decima"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/datePublished> "1628"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/inLanguage> <http://id.loc.gov/vocabulary/iso639-1/la> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/inLanguage> <http://id.loc.gov/vocabulary/iso639-1/fr> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/itemLocation> "MU KPA 121"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/itemLocation> <http://www.geonames.org/12500996> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/license> <https://www.wikidata.org/wiki/Q20007257> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/locationCreated> <http://www.geonames.org/2759794> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/manufacturer> <http://www.wikidata.org/entity/Q983261> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/name> "Gerardi Mercatoris Atlas sive cosmographicæ meditationes de fabrica mvndi et fabricati figvra"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/relatedLink> <https://n2t.net/ark:/27364/d199NpW> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> <https://schema.org/volumeNumber> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#id> "101000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Item> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/Book> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#created> "2026-06-29T10:56:11+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#item_set> <https://digitalcollections.library.maastrichtuniversity.nl/api/item_sets/101353> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#modified> "2026-07-07T11:11:04+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#primary_media> <https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#resource_class> <https://digitalcollections.library.maastrichtuniversity.nl/api/resource_classes/790> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#resource_template> <https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/3> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#site> <https://digitalcollections.library.maastrichtuniversity.nl/api/sites/27> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://omeka.org/s/vocabs/o#title> "L. Ivnii Moderati Colvmellae de re rvstica libri XII"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://purl.org/dc/terms/identifier> "ark:/27364/d1umGjC"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://purl.org/ontology/bibo/shortDescription> "498 p."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <http://purl.org/ontology/bibo/shortDescription> "in-8"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/author> <http://www.wikidata.org/entity/Q318317> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/datePublished> "1543"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/inLanguage> <http://id.loc.gov/vocabulary/iso639-1/la> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/itemLocation> "MU Lit L aI 10"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/locationCreated> <http://www.geonames.org/2988507> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/name> "L. Ivnii Moderati Colvmellae de re rvstica libri XII"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/name> "Eiusdem de arboribus liber separatus ab alijs."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/provider> <http://www.wikidata.org/entity/Q15734302> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/publisher> <https://www.wikidata.org/wiki/Q260921> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/sameAs> <https://maastrichtuniversity.on.worldcat.org/oclc/1601037514> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> <https://schema.org/volumeNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/7> <http://omeka.org/s/vocabs/o#id> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/7> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#ResourceTemplate> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/7> <http://omeka.org/s/vocabs/o#label> "General Collection"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Item> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://creativecommons.org/ns#License> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://creativecommons.org/ns#attributionURL> <https://creativecommons.org/licenses/by/4.0/> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://creativecommons.org/ns#permits> """You are free to:
+Share — copy and redistribute the material in any medium or format
+Adapt — remix, transform, and build upon the material
+for any purpose, even commercially."""^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://creativecommons.org/ns#prohibits> """Under the following terms:
+Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+
+No additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits."""^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#created> "2023-07-11T11:51:51+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#id> "2214"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#item_set> <https://digitalcollections.library.maastrichtuniversity.nl/api/item_sets/2216> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#modified> "2025-07-07T11:03:39+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/4> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#resource_class> <https://digitalcollections.library.maastrichtuniversity.nl/api/resource_classes/1004> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#resource_template> <https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/14> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#site> <https://digitalcollections.library.maastrichtuniversity.nl/api/sites/27> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#thumbnail> <https://digitalcollections.library.maastrichtuniversity.nl/api/assets/11> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://omeka.org/s/vocabs/o#title> "Creative Common license - CC-BY"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://purl.org/dc/terms/bibliographicCitation> "CC-BY"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://purl.org/dc/terms/identifier> "ark:/27364/d1Dwtt0"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <http://purl.org/dc/terms/title> "Creative Common license - CC-BY"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/items/2214> <https://schema.org/provider> <https://www.wikidata.org/entity/Q15734302> .
+<https://creativecommons.org/licenses/by/4.0/> <http://omeka.org/s/vocabs/o#label> "Creative Commons website"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_classes/1004> <http://omeka.org/s/vocabs/o#label> "License"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/14> <http://omeka.org/s/vocabs/o#id> "14"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/14> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#ResourceTemplate> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/14> <http://omeka.org/s/vocabs/o#label> "CC-License"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://www.wikidata.org/entity/Q15734302> <http://omeka.org/s/vocabs/o#label> "Maastricht University Library"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.geonames.org/12500996> <http://omeka.org/s/vocabs/o#label> "Maastricht University Library - Inner City Library"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.geonames.org/12500996> <http://omeka.org/s/vocabs/o#label> "Maastricht University Library"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.geonames.org/2759794> <http://omeka.org/s/vocabs/o#label> "Amsterdam"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.geonames.org/2759794> <http://omeka.org/s/vocabs/o#label> "Amsterodami"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.wikidata.org/entity/Q15734302> <http://omeka.org/s/vocabs/o#label> "Maastricht University Library"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Media> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#created> "2026-06-30T12:58:28+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#filename> "101000/MU_Lit_L_al_10_convoluut_deel_2_-_0090.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#id> "101091"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#ingester> "sideload"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#item> <https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#media_type> "image/jpeg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#modified> "2026-06-30T12:58:28+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#original_url> "https://digitalcollections.library.maastrichtuniversity.nl/files/original/101000/MU_Lit_L_al_10_convoluut_deel_2_-_0090.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#renderer> "file"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#sha256> "b57e4c9011b24926e31072774432d4f5c233ec30d6f348973122e9ab12bd781a"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#size> "729530"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101091> <http://omeka.org/s/vocabs/o#source> "MU Lit L al 10 convoluut deel 2 - 0090.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Media> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#created> "2024-08-19T11:20:55+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#filename> "6343/MU_KPA_121_deel_2_-_0001.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#id> "6514"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#ingester> "sideload"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#item> <https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#media_type> "image/jpeg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#modified> "2024-08-19T11:20:55+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#original_url> "https://digitalcollections.library.maastrichtuniversity.nl/files/original/6343/MU_KPA_121_deel_2_-_0001.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#renderer> "file"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#sha256> "4276b0f66a4c563e4b39312182327b02b3848711e7c4419556e221816f02beae"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#size> "14229187"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6514> <http://omeka.org/s/vocabs/o#source> "MU KPA 121 deel 2 - 0001.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#id> "6523"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Media> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#created> "2024-08-19T11:21:02+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#filename> "6343/MU_KPA_121_deel_2_-_0002.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#ingester> "sideload"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#item> <https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#media_type> "image/jpeg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#modified> "2024-08-19T11:21:02+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#original_url> "https://digitalcollections.library.maastrichtuniversity.nl/files/original/6343/MU_KPA_121_deel_2_-_0002.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#renderer> "file"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#sha256> "60eecdf77861b4bb0940583bf4638e834f484a7e5c7e9af39231b6f3bdeb02c3"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#size> "3999398"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6523> <http://omeka.org/s/vocabs/o#source> "MU KPA 121 deel 2 - 0002.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#id> "6534"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Media> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#created> "2024-08-19T11:21:07+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#filename> "6343/MU_KPA_121_deel_2_-_0003.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#ingester> "sideload"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#item> <https://digitalcollections.library.maastrichtuniversity.nl/api/items/6343> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#media_type> "image/jpeg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#modified> "2024-08-19T11:21:07+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#original_url> "https://digitalcollections.library.maastrichtuniversity.nl/files/original/6343/MU_KPA_121_deel_2_-_0003.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#renderer> "file"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#sha256> "15a648a0a0105943ae2b1795712ffa7e4e44aaf40c39cfb637d0b4de3669a874"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#size> "8692607"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/6534> <http://omeka.org/s/vocabs/o#source> "MU KPA 121 deel 2 - 0003.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_classes/790> <http://omeka.org/s/vocabs/o#label> "Book"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/3> <http://omeka.org/s/vocabs/o#id> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#ResourceTemplate> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/resource_templates/3> <http://omeka.org/s/vocabs/o#label> "Book"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.wikidata.org/entity/Q6353> <http://omeka.org/s/vocabs/o#label> "Gerard Mercator"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.wikidata.org/entity/Q454603> <http://omeka.org/s/vocabs/o#label> "Jodocus Hondius"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://id.loc.gov/vocabulary/iso639-1/la> <http://omeka.org/s/vocabs/o#label> "Latin"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://id.loc.gov/vocabulary/iso639-1/fr> <http://omeka.org/s/vocabs/o#label> "French"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://www.wikidata.org/wiki/Q20007257> <http://omeka.org/s/vocabs/o#label> "CC-BY 4.0"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.wikidata.org/entity/Q983261> <http://omeka.org/s/vocabs/o#label> "Henricus Hondius II"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://n2t.net/ark:/27364/d199NpW> <http://omeka.org/s/vocabs/o#label> "Volume 1"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Media> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#created> "2026-06-30T12:58:27+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#filename> "101000/MU_Lit_L_al_10_convoluut_deel_2_-_0089.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#id> "101090"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#ingester> "sideload"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#item> <https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#media_type> "image/jpeg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#modified> "2026-06-30T12:58:27+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#original_url> "https://digitalcollections.library.maastrichtuniversity.nl/files/original/101000/MU_Lit_L_al_10_convoluut_deel_2_-_0089.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#renderer> "file"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#sha256> "245734563b035ef99975e245c5c8892c00253379ee2de8c55501c865f8bfb0c7"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#size> "545398"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101090> <http://omeka.org/s/vocabs/o#source> "MU Lit L al 10 convoluut deel 2 - 0089.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.geonames.org/2988507> <http://omeka.org/s/vocabs/o#label> "Parisiis"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://www.wikidata.org/wiki/Q260921> <http://omeka.org/s/vocabs/o#label> "Ex officina Roberti Stephani"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://omeka.org/s/vocabs/o#Media> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#created> "2026-06-30T12:58:27+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#filename> "101000/MU_Lit_L_al_10_convoluut_deel_2_-_0088.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#id> "101089"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#ingester> "sideload"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#is_public> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#item> <https://digitalcollections.library.maastrichtuniversity.nl/api/items/101000> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#media_type> "image/jpeg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#modified> "2026-06-30T12:58:27+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#original_url> "https://digitalcollections.library.maastrichtuniversity.nl/files/original/101000/MU_Lit_L_al_10_convoluut_deel_2_-_0088.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#owner> <https://digitalcollections.library.maastrichtuniversity.nl/api/users/13> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#renderer> "file"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#sha256> "9bd6ee1d9ede5f70cd6ffb4c3a76081952798513e54badc24e25ca3f2dadeb23"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#size> "273511"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://digitalcollections.library.maastrichtuniversity.nl/api/media/101089> <http://omeka.org/s/vocabs/o#source> "MU Lit L al 10 convoluut deel 2 - 0088.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://www.wikidata.org/entity/Q318317> <http://omeka.org/s/vocabs/o#label> "Lucius Iunius Moderatus Columella"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://maastrichtuniversity.on.worldcat.org/oclc/1601037514> <http://omeka.org/s/vocabs/o#label> "WorldCat"^^<http://www.w3.org/2001/XMLSchema#string> .
+
+# ---------------------------------------------------------------------------
+# Synthetic resources for tests (not from the Omeka instance).
+# ---------------------------------------------------------------------------
+@prefix o: <http://omeka.org/s/vocabs/o#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix api: <https://digitalcollections.library.maastrichtuniversity.nl/api/> .
+
+# A Book without an ARK: skipped and reported.
+api:items\/900001 a o:Item, schema:Book ;
+  o:id 900001 ;
+  o:resource_template api:resource_templates\/3 ;
+  o:modified "2025-01-01T10:00:00+00:00"^^xsd:dateTime ;
+  dc:identifier "MU 999"^^xsd:string ;
+  schema:name "Book without ARK"^^xsd:string .
+
+# A Book with a literal author, an ISBN, mixed identifiers, a license via the Omeka
+# license item 2214, no o:modified, an interval date, a keyword, an unlabelled genre,
+# unmapped fields and two media (an image and a PDF).
+api:items\/900002 a o:Item, schema:Book ;
+  o:id 900002 ;
+  o:resource_template api:resource_templates\/3 ;
+  o:created "2024-02-03T04:05:06+00:00"^^xsd:dateTime ;
+  dc:identifier "MU 123"^^xsd:string, "ark:/27364/abc"^^xsd:string ;
+  schema:name "Synthetic book"^^xsd:string ;
+  schema:author "Jansz, Jan"^^xsd:string ;
+  schema:isbn "9789012345678"^^xsd:string ;
+  schema:license api:items\/2214 ;
+  schema:datePublished "1620/1625"^^xsd:string ;
+  schema:keywords "Roman villas"^^xsd:string ;
+  schema:genre <http://vocab.getty.edu/aat/300028051> ;
+  schema:publisher "Some publisher"^^xsd:string ;
+  schema:bookEdition "First edition"^^xsd:string ;
+  schema:isPartOf "Some series"^^xsd:string ;
+  o:media api:media\/900102, api:media\/900103 .
+
+api:media\/900102 a o:Media ;
+  o:id 900102 ;
+  o:item api:items\/900002 ;
+  o:media_type "image/png"^^xsd:string ;
+  o:filename "abc123def.png"^^xsd:string ;
+  o:original_url "https://digitalcollections.library.maastrichtuniversity.nl/files/original/abc123def.png"^^xsd:string .
+
+api:media\/900103 a o:Media ;
+  o:id 900103 ;
+  o:item api:items\/900002 ;
+  o:media_type "application/pdf"^^xsd:string ;
+  o:filename "fed321cba.pdf"^^xsd:string ;
+  o:original_url "https://digitalcollections.library.maastrichtuniversity.nl/files/original/fed321cba.pdf"^^xsd:string .
+
+# A Book with language-tagged values, a literal license, a GeoNames URI in the sws form
+# and an uninterpretable date.
+api:items\/900003 a o:Item, schema:Book ;
+  o:id 900003 ;
+  o:resource_template api:resource_templates\/3 ;
+  o:modified "2025-03-04T05:06:07+00:00"^^xsd:dateTime ;
+  dc:identifier "ark:/27364/nl1"^^xsd:string ;
+  schema:name "Driemaandelijks tijdschrift"@nl, "Quarterly journal"@en ;
+  schema:description "Verscheen driemaandelijks"@nl ;
+  schema:license "CC-BY"^^xsd:string ;
+  schema:contentLocation <https://sws.geonames.org/2751283/> ;
+  schema:datePublished "circa 1700"^^xsd:string ;
+  bibo:shortDescription <https://www.wikidata.org/wiki/Q4006>, "24 p."^^xsd:string ;
+  schema:abstract <http://example.org/unlabelled-abstract> ;
+  o:media api:media\/900104 .
+
+<https://sws.geonames.org/2751283/> o:label "Maastricht"^^xsd:string .
+<https://www.wikidata.org/wiki/Q4006> o:label "maps"^^xsd:string .
+
+api:media\/900104 a o:Media ;
+  o:id 900104 ;
+  o:item api:items\/900003 ;
+  o:media_type "image/jpeg"^^xsd:string ;
+  o:filename "900003/scan_0001.jpg"^^xsd:string ;
+  o:original_url "https://digitalcollections.library.maastrichtuniversity.nl/files/original/900003/scan_0001.jpg"^^xsd:string .
+
+# An item typed schema:Book that uses a template which is not configured: not converted.
+api:items\/900004 a o:Item, schema:Book ;
+  o:id 900004 ;
+  o:resource_template api:resource_templates\/7 ;
+  o:modified "2025-01-01T10:00:00+00:00"^^xsd:dateTime ;
+  dc:identifier "ark:/27364/notabook"^^xsd:string ;
+  schema:name "Collection-template item"^^xsd:string .
+
+# An item set that uses the Book template: item sets are never records.
+api:item_sets\/900005 a o:ItemSet ;
+  o:id 900005 ;
+  o:resource_template api:resource_templates\/3 ;
+  dc:identifier "ark:/27364/itemset"^^xsd:string ;
+  schema:name "An item set"^^xsd:string .

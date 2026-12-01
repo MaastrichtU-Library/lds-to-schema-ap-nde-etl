@@ -1,0 +1,13 @@
+SCHEMA-AP-NDE SHACL shapes, vendored and pinned (design D15).
+
+standard:   SCHEMA-AP-NDE v1.11
+repository: https://github.com/netwerk-digitaal-erfgoed/schema-profile
+tag:        1.11.0
+commit:     9dcabdf37de9055bd1a3a3dd4ba26d1ee4024644
+file:       shacl.ttl
+source:     https://raw.githubusercontent.com/netwerk-digitaal-erfgoed/schema-profile/9dcabdf37de9055bd1a3a3dd4ba26d1ee4024644/shacl.ttl
+sha256:     0ed9e7eca7c03bb6ba0fe5a802f50ac7223948f05f1d664afdabf05407086857
+fetched:    2026-12-01
+
+To upgrade: download shacl.ttl from the new tag, update this file, and rerun
+lds2apnde --validate on a known dump. The upstream repository declares no license.

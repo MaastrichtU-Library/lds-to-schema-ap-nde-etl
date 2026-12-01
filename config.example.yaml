@@ -1,0 +1,71 @@
+# Example config for lds2apnde. Copy it (e.g. to config.yaml), review it, then run:
+#   lds2apnde path/to/lds-dump.ttl --config config.yaml
+#
+# Values are CURIEs (prefix:local) or absolute IRIs. Built-in prefixes: schema (https://schema.org/),
+# o, dc/dcterms (http://purl.org/dc/terms/), bibo, cc, rdf, xsd. Add more under `prefixes:`.
+
+# Language tag for literals that have none in the source (design D2).
+default_language: en
+
+# n2t URI of the ARK of the LDS dataset item. Every record gets schema:isPartOf this URI (D7).
+# Required. Can be overridden per run with --dataset-uri. REPLACE THIS PLACEHOLDER.
+dataset_uri: https://n2t.net/ark:/27364/XXXXXXX
+
+# Records get subject <ark_resolver + ARK> (D10).
+ark_resolver: https://n2t.net/
+
+# License for media whose item license cannot be resolved (D9). "Copyright Undetermined":
+# every item it is applied to is listed in the run report.
+default_media_license: http://rightsstatements.org/vocab/UND/1.0/
+
+# Item schema:license value -> license URI (D8). Keys are canonicalised IRIs (D6) or literal strings.
+license_map:
+  http://www.wikidata.org/entity/Q20007257: http://creativecommons.org/licenses/by/4.0/   # CC BY 4.0
+  "CC-BY": http://creativecommons.org/licenses/by/4.0/
+  "CC-BY 4.0": http://creativecommons.org/licenses/by/4.0/
+  "CC0": http://creativecommons.org/publicdomain/zero/1.0/
+
+media:
+  # Omeka writes thumbnails as files/<size>/<storage id>.jpg, where o:filename is <storage id>.<ext>.
+  # Placeholders: {filename}, {stem} (filename without extension), {media_id}, {item_id}.
+  # Checked against the live site on 2026-12-01.
+  thumbnail_url_template: https://digitalcollections.library.maastrichtuniversity.nl/files/medium/{stem}.jpg
+  # Read thumbnailUrl from o:thumbnail_urls in the dump instead of the template. Leave false for
+  # dumps made before the LDS blank-node fix (c417421). Falls back to the template when the dump
+  # has no usable value.
+  use_dump_thumbnail_urls: false
+  dump_thumbnail_size: medium
+  # IIIF Presentation 3 manifest per item (IiifServer). Placeholders: {item_id} (Omeka id), {ark}.
+  # Checked against the live site on 2026-12-01. Remove to emit no manifest entry.
+  iiif_manifest_template: https://digitalcollections.library.maastrichtuniversity.nl/iiif/3/{item_id}/manifest
+
+# Optional: put all output triples in this named graph (N-Quads output only).
+# named_graph: https://n2t.net/ark:/27364/XXXXXXX
+
+# Per resource template (matched on the template's o:label): record types and field mapping (D11).
+# Value shapes: lang_literal, first_lang_literal, joined_lang_literal, agent, place, defined_term,
+# property_value (needs property_id), date. Fields not listed here are dropped (profile-only, D1).
+# The ARK (dc:identifier), sdDatePublished (o:modified) and associatedMedia (o:media) are built in.
+templates:
+  Book:
+    types: [schema:CreativeWork, schema:Book]
+    fields:
+      schema:name:            {to: schema:name, as: first_lang_literal}
+      schema:description:     {to: schema:description, as: lang_literal}
+      schema:abstract:        {to: schema:abstract, as: lang_literal}
+      bibo:shortDescription:  {to: schema:size, as: joined_lang_literal}
+      # Creators (D4, D5): flat schema:creator values. Without `type` the node is untyped.
+      schema:author:          {to: schema:creator, as: agent, type: schema:Person}
+      schema:illustrator:     {to: schema:creator, as: agent, type: schema:Person}
+      schema:editor:          {to: schema:creator, as: agent, type: schema:Person}
+      schema:translator:      {to: schema:creator, as: agent, type: schema:Person}
+      schema:manufacturer:    {to: schema:creator, as: agent}
+      schema:contributor:     {to: schema:creator, as: agent}
+      schema:datePublished:   {to: schema:dateCreated, as: date}
+      schema:locationCreated: {to: schema:locationCreated, as: place}
+      schema:contentLocation: {to: schema:contentLocation, as: place}
+      schema:keywords:        {to: schema:about, as: defined_term}
+      schema:genre:           {to: schema:genre, as: defined_term}
+      schema:isbn:            {to: schema:identifier, as: property_value, property_id: ISBN}
+      # Literal call numbers become identifiers; URI values (the holding library) are dropped.
+      schema:itemLocation:    {to: schema:identifier, as: property_value, property_id: call number}
