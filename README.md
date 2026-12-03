@@ -12,22 +12,44 @@ QLever. The tool works offline and does not need a running Omeka S instance.
 
 ## Install
 
-Python 3.12 or newer.
+1. Install Python 3.12 or newer.
 
+2. Create virtual environment and activate it
 ```shell
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
+source .venv/bin/activate
 ```
+3. Install the required dependencies
+```shell
+pip install -e ".[dev]"
+```
+
+## Configuration
+The tool is configured with a YAML file that let's you control the mapping and other variables used in the conversion.
+There is an example config file that needs to be copied and modified to your needs. The config file is required for the tool to run.
+
+```shell
+cp config.example.yaml config.yaml
+```
+
+Edit the resulting `config.yaml` to **set the `dataset_uri`** and review the rest of the settings. The full [config reference](#config-reference) is below.
 
 ## Usage
 
 Run from the repository root:
 
 ```shell
-cp config.example.yaml config.yaml      # then set dataset_uri and review the rest
-.venv/bin/lds2apnde data/sample-data/roman-villas.ttl --config config.yaml --validate
+# First activate the virtual environment if not already done
+source .venv/bin/activate
+
+# Then run the conversion script with:
+lds2apnde /path/to/rdf/inputfile.ttl --config config.yaml --validate
+
+# Example command with sample data
+# lds2apnde data/sample-data/roman-villas.ttl --config config.yaml --validate
 ```
 
+### Output folder
 Each run creates a new folder `output/YYYY-MM-DD_HHMMSS/` (local start time) that holds:
 
 - the converted dump, named after the input file plus the extension of the output format
@@ -38,9 +60,11 @@ Earlier runs are never overwritten; a second run in the same second gets `_2`, `
 `output/.gitkeep` is committed. A summary with counts per report rule and the run folder path is
 printed to stderr.
 
-| Option | Meaning |
+### CLI input arguments
+
+| Argument | Meaning |
 |---|---|
-| `input` | LDS dump: Turtle, N-Triples, N-Quads, JSON-LD or RDF/XML, optionally gzipped (`.gz`) |
+| `input` | LDS dump: Turtle, N-Triples, N-Quads, JSON-LD or RDF/XML, optionally gzipped (`.gz`) ar all supported |
 | `-c`, `--config` | YAML config file (required) |
 | `-o`, `--output-dir` | base folder for run folders (default `./output`, created if missing) |
 | `-f`, `--format` | `nquads` (default), `turtle`, `ntriples` or `jsonld` |
@@ -48,11 +72,19 @@ printed to stderr.
 | `--dataset-uri` | override the config's `dataset_uri` for this run |
 | `--validate` | validate the output against the pinned SHACL shapes in `shapes/` |
 
-Exit status: `0` success; `1` the conversion failed or `--validate` found violations (the dump and
+### Exit status: `0` success; `1` the conversion failed or `--validate` found violations (the dump and
 report are still written); `2` usage error, missing input, invalid config or unreadable input. With
 exit status `2` no run folder is created.
 
-Run the tests with `.venv/bin/pytest`.
+### Automated tests
+The tests can be run with `pytest` in the virtual environment, from the repository root:
+```shell
+# First activate the virtual environment if not already done
+source .venv/bin/activate
+
+# Start the tests with:
+pytest
+```
 
 ## Config reference
 
