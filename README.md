@@ -59,8 +59,11 @@ source .venv/bin/activate
 # Then run the conversion script with:
 lds2apnde /path/to/rdf/inputfile.ttl --config config.yaml --validate
 
+# Or, when overriding the dataset URI for this run:
+lds2apnde /path/to/rdf/inputfile.ttl --config config.yaml --dataset-uri https://n2t.net/ark:/<YOUR NAAN>/<ARK PID> --validate
+
 # Example command with sample data
-# lds2apnde data/sample-data/roman-villas.ttl --config config.yaml --validate
+# lds2apnde data/sample-data/roman-villas.ttl --config config.yaml --dataset-uri https://n2t.net/ark:/27364/d1AbgBH --validate
 ```
 
 ### Output folder
