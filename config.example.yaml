@@ -27,8 +27,10 @@ license_map:
 
 media:
   # Each record with media gets one schema:associatedMedia: its IIIF Presentation 3 manifest
-  # (IiifServer). Individual media are not emitted (D8). Placeholders: {item_id} (Omeka id), {ark}.
-  # Checked against the live site on 2026-12-01. Remove to emit no associatedMedia at all.
+  # (IiifServer). Individual media are not emitted (D8).
+  # Two placeholders are available: {item_id} (the Omeka item id) or {ark} (the item's ARK,
+  # e.g. ark:/27364/...). Use {item_id}: the Omeka S IIIF server does not resolve manifests by ARK.
+  # Remove to emit no associatedMedia at all.
   iiif_manifest_template: https://digitalcollections.library.maastrichtuniversity.nl/iiif/3/{item_id}/manifest
 
 # Optional: put all output triples in this named graph (N-Quads output only).
