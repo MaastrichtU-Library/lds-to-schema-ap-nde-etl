@@ -181,31 +181,40 @@ Every record SHALL have `schema:isPartOf` with the configured dataset URI, and t
 - **WHEN** the dataset URI is `https://n2t.net/ark:/27364/dset1`
 - **THEN** each record has `schema:isPartOf <https://n2t.net/ark:/27364/dset1>` and the output contains `<https://n2t.net/ark:/27364/dset1> a schema:Dataset`
 
-### Requirement: Associated media
-Each media item of a record SHALL become a `schema:associatedMedia` node typed `schema:ImageObject` and `schema:MediaObject` for `image/*` media types, or `schema:MediaObject` otherwise. The node SHALL have `schema:contentUrl` (the original file URL, as a URI), `schema:thumbnailUrl` (as a URI, from the configured source) and exactly one resolved `schema:license` URI.
-
-#### Scenario: Image media
-- **WHEN** a Book has a media item with `o:media_type "image/jpeg"` and an `o:original_url`
-- **THEN** the record has an associatedMedia node typed ImageObject and MediaObject, with contentUrl `<original_url>`, a thumbnailUrl URI and a license URI
-
 ### Requirement: IIIF manifest as associated media
-If an IIIF manifest URL template is configured and the record has media, an additional `associatedMedia` entry SHALL be emitted with the manifest URI, `schema:encodingFormat "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""` and the same license as the record's media.
+If an IIIF manifest URL template is configured and the record's item has at least one media item, the record SHALL have exactly one `schema:associatedMedia` value: the manifest URI built from the template. The manifest node SHALL have the IIIF Presentation 3 `schema:encodingFormat` and exactly one resolved `schema:license` URI.
 
-#### Scenario: IIIF manifest entry
-- **WHEN** an IIIF manifest template is configured and a Book has media
-- **THEN** the record has an extra associatedMedia entry whose subject is the manifest URI, with the IIIF encodingFormat and a license
+#### Scenario: Manifest is the only associated media
+- **WHEN** an IIIF manifest template `https://…/iiif/3/{item_id}/manifest` is configured and Book item 18646 has 53 media items
+- **THEN** the record `<https://n2t.net/ark:/27364/d137vqG>` has exactly one associatedMedia value, `<https://…/iiif/3/18646/manifest>`, with the IIIF encodingFormat and a license
+
+#### Scenario: Item without media
+- **WHEN** a Book item has no media
+- **THEN** its record has no associatedMedia, and no license event is reported for it
+
+#### Scenario: No manifest template configured
+- **WHEN** the config has no IIIF manifest template
+- **THEN** no record has associatedMedia
+
+### Requirement: No per-media nodes
+Individual Omeka media items SHALL NOT be emitted. The output SHALL contain no `associatedMedia` blank nodes, no `schema:ImageObject` or `schema:MediaObject` nodes, and no `schema:contentUrl` or `schema:thumbnailUrl`.
+
+#### Scenario: No nodes for individual media
+- **WHEN** a Book item has media items with `o:original_url` values
+- **THEN** the output contains no associatedMedia blank node, no ImageObject or MediaObject, and no contentUrl or thumbnailUrl
+
 
 ### Requirement: License resolution
-The media license SHALL be resolved from the item's `schema:license` values, first match wins: (1) a URI, canonicalised and then looked up in the configured license map; (2) a URI of a license item in the dump, via its `cc:attributionURL`, canonicalised; (3) a literal looked up in the license map; (4) otherwise the configured `default_media_license`. Every use of the default SHALL be reported.
+The manifest license SHALL be resolved from the item's `schema:license` values, first match wins: (1) a URI, canonicalised and then looked up in the configured license map; (2) a URI of a license item in the dump, via its `cc:attributionURL`, canonicalised; (3) a literal looked up in the license map; (4) otherwise the configured `default_media_license`. Every use of the default SHALL be reported.
 
 #### Scenario: Wikidata license mapped
 - **WHEN** a Book has `schema:license <https://www.wikidata.org/wiki/Q20007257>` and the license map maps `http://www.wikidata.org/entity/Q20007257` to `http://creativecommons.org/licenses/by/4.0/`
-- **THEN** its media license is `<http://creativecommons.org/licenses/by/4.0/>`
+- **THEN** its manifest license is `<http://creativecommons.org/licenses/by/4.0/>`
 
 #### Scenario: License via Omeka license item
 - **WHEN** an item's license is `<…/api/items/2214>` and that item has `cc:attributionURL <https://creativecommons.org/licenses/by/4.0/>`
-- **THEN** its media license is `<http://creativecommons.org/licenses/by/4.0/>`
+- **THEN** its manifest license is `<http://creativecommons.org/licenses/by/4.0/>`
 
 #### Scenario: No license
 - **WHEN** a Book with media has no `schema:license` and `default_media_license` is `http://rightsstatements.org/vocab/UND/1.0/`
-- **THEN** its media license is `<http://rightsstatements.org/vocab/UND/1.0/>` and the run report lists the item
+- **THEN** its manifest license is `<http://rightsstatements.org/vocab/UND/1.0/>` and the run report lists the item

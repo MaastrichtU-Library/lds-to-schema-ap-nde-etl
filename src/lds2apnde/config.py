@@ -26,7 +26,6 @@ VALUE_SHAPES = frozenset(
     }
 )
 
-THUMBNAIL_PLACEHOLDERS = frozenset({"filename", "stem", "media_id", "item_id"})
 IIIF_PLACEHOLDERS = frozenset({"item_id", "ark"})
 
 
@@ -52,9 +51,6 @@ class TemplateMapping:
 
 @dataclass(frozen=True)
 class MediaConfig:
-    thumbnail_url_template: str | None = None
-    use_dump_thumbnail_urls: bool = False
-    dump_thumbnail_size: str = "medium"
     iiif_manifest_template: str | None = None
 
 
@@ -146,11 +142,6 @@ def parse_config(data: Any, dataset_uri_override: str | None = None) -> Config:
     if not isinstance(media_raw, dict):
         raise ConfigError("config: 'media' must be a mapping")
     media = MediaConfig(
-        thumbnail_url_template=_check_template(
-            media_raw.get("thumbnail_url_template"), "media.thumbnail_url_template", THUMBNAIL_PLACEHOLDERS
-        ),
-        use_dump_thumbnail_urls=bool(media_raw.get("use_dump_thumbnail_urls", False)),
-        dump_thumbnail_size=str(media_raw.get("dump_thumbnail_size", "medium")),
         iiif_manifest_template=_check_template(
             media_raw.get("iiif_manifest_template"), "media.iiif_manifest_template", IIIF_PLACEHOLDERS
         ),

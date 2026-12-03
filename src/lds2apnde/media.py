@@ -1,20 +1,19 @@
-"""associatedMedia nodes, license resolution and the IIIF manifest entry (design D8, D9)."""
+"""associatedMedia: the item's IIIF manifest only, with its resolved license (design D8, D9).
+
+Individual Omeka media are not emitted; the manifest already lists them.
+"""
 
 from __future__ import annotations
 
 import re
-from pathlib import PurePosixPath
 
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import RDF
-from rdflib.term import Node
 
 from . import report as r
 from .config import Config
 from .load import SourceGraph
 from .namespaces import CC, O, SDO
 from .report import Report
-from .shapers import node_id
 from .uris import Record, canonicalise
 
 IIIF_ENCODING_FORMAT = 'application/ld+json;profile="http://iiif.io/api/presentation/3/context.json"'
@@ -23,18 +22,12 @@ IIIF_ENCODING_FORMAT = 'application/ld+json;profile="http://iiif.io/api/presenta
 _KNOWN_LICENSE = re.compile(r"^(http://creativecommons\.org/(licenses|publicdomain)/|https?://rightsstatements\.org/vocab/)")
 
 
-def _local_name(uri: Node) -> str:
-    return re.split(r"[#/]", str(uri))[-1]
-
-
 class MediaBuilder:
     def __init__(self, source: SourceGraph, config: Config, report: Report, out: Graph) -> None:
         self.source = source
         self.config = config
         self.report = report
         self.out = out
-
-    # -- licenses ------------------------------------------------------------------------------
 
     def resolve_license(self, record: Record) -> URIRef:
         """D8: first match wins over the item's schema:license values; else the default (reported)."""
@@ -69,54 +62,14 @@ class MediaBuilder:
         )
         return self.config.default_media_license
 
-    # -- media ---------------------------------------------------------------------------------
-
-    def thumbnail_url(self, record: Record, media: URIRef) -> URIRef | None:
-        media_config = self.config.media
-        if media_config.use_dump_thumbnail_urls:
-            for holder in self.source.values(media, O.thumbnail_urls):
-                for predicate, value in self.source.graph.predicate_objects(holder):
-                    if _local_name(predicate) == media_config.dump_thumbnail_size and str(value).startswith("http"):
-                        return URIRef(str(value))
-        template = media_config.thumbnail_url_template
-        if not template:
-            return None
-        filename = self.source.literal_str(media, O.filename)
-        fields = {
-            "media_id": self.source.literal_str(media, O.id),
-            "item_id": record.item.omeka_id,
-            "filename": filename,
-            "stem": str(PurePosixPath(filename).with_suffix("")) if filename else None,
-        }
-        try:
-            url = template.format_map({k: v for k, v in fields.items() if v})
-        except KeyError:
-            return None  # a needed field is missing for this media (e.g. no file)
-        return URIRef(url)
-
     def add_media(self, record: Record) -> None:
-        media_items = [m for m in self.source.values(record.item.uri, O.media) if isinstance(m, URIRef)]
-        if not media_items:
-            return
-        license_uri = self.resolve_license(record)
-        for media in media_items:
-            node = node_id(record.subject, SDO.associatedMedia, media)
-            self.out.add((record.subject, SDO.associatedMedia, node))
-            media_type = self.source.literal_str(media, O.media_type) or ""
-            if media_type.startswith("image/"):
-                self.out.add((node, RDF.type, SDO.ImageObject))
-            self.out.add((node, RDF.type, SDO.MediaObject))
-            original_url = self.source.literal_str(media, O.original_url)
-            if original_url:
-                self.out.add((node, SDO.contentUrl, URIRef(original_url)))
-            thumbnail = self.thumbnail_url(record, media)
-            if thumbnail is not None:
-                self.out.add((node, SDO.thumbnailUrl, thumbnail))
-            self.out.add((node, SDO.license, license_uri))
-
+        """One associatedMedia value: the IIIF manifest, if a template is set and the item has media."""
         template = self.config.media.iiif_manifest_template
-        if template:
-            manifest = URIRef(template.format(item_id=record.item.omeka_id, ark=record.ark))
-            self.out.add((record.subject, SDO.associatedMedia, manifest))
-            self.out.add((manifest, SDO.encodingFormat, Literal(IIIF_ENCODING_FORMAT)))
-            self.out.add((manifest, SDO.license, license_uri))
+        if not template:
+            return
+        if not any(isinstance(m, URIRef) for m in self.source.values(record.item.uri, O.media)):
+            return
+        manifest = URIRef(template.format(item_id=record.item.omeka_id, ark=record.ark))
+        self.out.add((record.subject, SDO.associatedMedia, manifest))
+        self.out.add((manifest, SDO.encodingFormat, Literal(IIIF_ENCODING_FORMAT)))
+        self.out.add((manifest, SDO.license, self.resolve_license(record)))

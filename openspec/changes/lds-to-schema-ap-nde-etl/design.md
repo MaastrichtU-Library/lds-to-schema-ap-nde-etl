@@ -73,18 +73,22 @@ The https requirement of §3.4 applies to the schema.org namespace only. The out
 ### D7. Dataset membership
 The config key `dataset_uri` (required) holds the n2t URI of the **LDS dataset item's ARK**. A `--dataset-uri` CLI flag overrides it per run. The output contains `<dataset_uri> a schema:Dataset`, and every record gets `schema:isPartOf <dataset_uri>`. Item sets are not used, because they are Omeka groupings and not published datasets. The dataset cannot be derived from the dump, because the dump does not reference the dataset item.
 
-### D8. Media and license resolution
-For each `o:media` of a selected item, one `associatedMedia` node is emitted:
-- type `schema:ImageObject, schema:MediaObject` for `image/*` media types, `schema:MediaObject` otherwise (§4.7);
-- `contentUrl` ← `o:original_url` (as an IRI);
-- `thumbnailUrl` ← a config URL template filled from media fields (e.g. `o:filename`), because the sample's `o:thumbnail_urls` is corrupt. Once dumps are regenerated with the fixed LDS module, the template can be replaced by reading `o:thumbnail_urls` (a config switch);
-- `license`, resolved from the **item's** `schema:license`, first match wins:
+### D8. Media: the IIIF manifest only, and license resolution
+*Revised 2026-12-01.* A record gets **one** `associatedMedia` value: the item's IIIF Presentation 3 manifest. Individual Omeka media (`o:media`) are **not** emitted as `ImageObject`/`MediaObject` nodes. The manifest already lists every image in order, with its own thumbnails, so per-media nodes only repeat that. They made up about 98% of the output (6,097 triples for the 5 sample Books, 133 without them), and their `thumbnailUrl` depended on a URL template, because `o:thumbnail_urls` in the sample is corrupt.
+
+The manifest entry is emitted when the item has at least one `o:media` and the config sets `iiif_manifest_template` (e.g. `{base}/iiif/3/{item_id}/manifest`). It has the manifest IRI as subject, `encodingFormat "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""` and one `license` (§4.2.6). An item without media, or a run without `iiif_manifest_template`, gives a record without `associatedMedia`. That is valid under v1.11 but may not be under v2.0 (see Risks).
+
+The manifest `license` is resolved from the **item's** `schema:license`, first match wins:
   1. an IRI → canonicalise (D6) → config `license_map` lookup (e.g. `http://www.wikidata.org/entity/Q20007257` → `http://creativecommons.org/licenses/by/4.0/`);
   2. an IRI of an Omeka `cc:License` item in the dump → its `cc:attributionURL` → canonicalise;
   3. a literal → config `license_map` lookup by string (e.g. `"CC-BY"`);
   4. nothing resolved → config `default_media_license` (D9).
 
-If the item has media and a config `iiif_manifest_template` is set (e.g. `{base}/iiif/3/{id}/manifest`), an extra `associatedMedia` entry is emitted with the manifest IRI, `encodingFormat "application/ld+json;profile=\"http://iiif.io/api/presentation/3/context.json\""` and the same resolved license (§4.2.6).
+The license is resolved, and a default-license event reported, only for records that get a manifest entry.
+
+The config keys `thumbnail_url_template`, `use_dump_thumbnail_urls` and `dump_thumbnail_size` are removed. Like any other unknown config key, they are ignored if an old config still has them.
+
+- *Alternatives:* one node per Omeka media item, plus the manifest (rejected: the first implementation did this; it is bulky, repeats the manifest and depends on a thumbnail URL template); the manifest plus one `MediaObject` for `o:primary_media`, to give portals a direct thumbnail (rejected for now: needs the thumbnail template again; can be added later if NDE portals need it).
 
 ### D9. Default media license placeholder and run report
 `default_media_license` is `http://rightsstatements.org/vocab/UND/1.0/` (Copyright Undetermined). It is a valid, canonical rights statement that honestly says "decision pending" while the internal license discussions are ongoing. The items it was applied to are not found through a marker URI but through the **run report**.
@@ -113,7 +117,7 @@ The subject becomes `https://n2t.net/` + the **first** `dc:identifier` in docume
 | `schema:itemLocation` (literal part) | `identifier` | `PropertyValue` (`propertyID "call number"`); IRI values (the holding library in GeoNames) are dropped |
 | `dc:identifier` (ARK) | `identifier` + subject URI | plain string (D10) |
 | `o:modified` | `sdDatePublished` | `xsd:dateTime` |
-| `o:media` | `associatedMedia` | D8 |
+| `o:media` | `associatedMedia` | the IIIF manifest only, if the item has media (D8) |
 | *(class)* | `a schema:CreativeWork, schema:Book` | §4.2.1 requires the explicit superclass |
 
 The following are dropped: `publisher`, `inLanguage`, `bookEdition`, `partOfSeries`, `volumeNumber`, `copyrightYear`, `copyrightHolder`, `provider`, `conditionsOfAccess`, `sameAs`, `relatedLink`, `isPartOf` (literal), and `license` (used only for media). All other `o:*` and `dc:*` triples are dropped too.
@@ -188,9 +192,7 @@ license_map:
   http://www.wikidata.org/entity/Q20007257: http://creativecommons.org/licenses/by/4.0/
   "CC-BY": http://creativecommons.org/licenses/by/4.0/
 media:
-  thumbnail_url_template: https://digitalcollections.library.maastrichtuniversity.nl/files/medium/{stem}.jpg
-  use_dump_thumbnail_urls: false
-  iiif_manifest_template: https://digitalcollections.library.maastrichtuniversity.nl/iiif/3/{id}/manifest
+  iiif_manifest_template: https://digitalcollections.library.maastrichtuniversity.nl/iiif/3/{item_id}/manifest
 templates:
   Book:
     types: [schema:CreativeWork, schema:Book]
@@ -204,19 +206,20 @@ templates:
       # ...
 ```
 
-The URL templates above are placeholders and must be checked against the live Omeka and IIIF Server URL patterns during implementation.
+The IIIF manifest URL template was checked against the live IIIF Server during implementation (see README).
 
 ## Risks / Trade-offs
 
-- [Sample dump is corrupt for media (shared `_:genid1`)] → Derive `thumbnailUrl` from a template, and regenerate the sample with the fixed LDS module (`c417421`) before final acceptance. Tests must not depend on `o:thumbnail_urls` from the old sample.
+- [Sample dump is corrupt for media (shared `_:genid1`)] → No longer affects the output, since per-media nodes are not emitted (D8). Regenerate the sample with the fixed LDS module (`c417421`) before final acceptance anyway.
 - [Language tags are wrong for non-English titles (`@en`)] → Accepted for now (D2). The fix happens in Omeka, and the ETL respects existing tags.
 - [Information loss from profile-only (publisher, edition, WorldCat link…)] → Accepted for iteration 1. Combined mode is deferred (D1), and the config is structured to allow it.
 - [Dropped duplicate names] → Logged in the run report. The names will be merged in Omeka later.
 - [UND license placeholder published to NDE] → It is an honest statement, every affected item is listed in the run report, and it gets replaced once the license policy is settled.
-- [Living standard drifts (v2.0: required associatedMedia, stricter dates and sizes)] → Vendored, pinned SHACL shapes. Upgrading means bumping the shapes and rerunning `--validate`.
+- [Living standard drifts (v2.0: required associatedMedia, stricter dates and sizes)] → Vendored, pinned SHACL shapes. Upgrading means bumping the shapes and rerunning `--validate`. If v2.0 requires a `MediaObject` with `contentUrl`/`thumbnailUrl` next to the manifest, revisit D8 (the primary-media alternative).
+- [Portals want a thumbnail without parsing the manifest] → Accepted for now. The manifest is valid `associatedMedia` under v1.11 (checked with `--validate`); a primary-media node can be added later (D8).
 - [Creator typing heuristics are wrong for some agents (e.g. a corporate author)] → An untyped node is always valid, and the per-field defaults can be changed in config. Online typing can be added as a later enrichment.
 - [In-memory processing does not scale to very large dumps] → Fine at the current size (about 1 MB). If dumps grow to millions of triples, processing can be streamed per item, since LDS already emits per-item chunks.
-- [URL templates (thumbnail, IIIF) don't match the live server] → Verify against the live site during implementation. They are config values, so they're easy to fix.
+- [The IIIF manifest URL template doesn't match the live server] → Verified against the live site during implementation. It is a config value, so it's easy to fix.
 - [Document-order capture depends on parser behaviour] → A unit test on item 101000 checks first-name selection and size join order.
 
 ## Migration Plan
@@ -225,5 +228,4 @@ None needed. This is a new, standalone tool with no deployed predecessor. Rollou
 
 ## Open Questions
 
-- The exact thumbnail and IIIF manifest URL patterns of the live site. These are config values, to be filled in during implementation.
 - The value of `dataset_uri` for the first real run (the ARK of the LDS dataset item).

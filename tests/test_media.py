@@ -8,7 +8,7 @@ from rdflib.namespace import RDF
 from lds2apnde import report as r
 from lds2apnde.config import parse_config
 from lds2apnde.media import IIIF_ENCODING_FORMAT, MediaBuilder
-from lds2apnde.namespaces import O, SDO
+from lds2apnde.namespaces import SDO
 from lds2apnde.report import Report
 from lds2apnde.select import SelectedItem, select_items
 from lds2apnde.uris import Record, build_records
@@ -71,84 +71,39 @@ def test_unmapped_wikidata_license_falls_back(source, config_data):
     assert r.FALLBACK_DEFAULT_LICENSE in report.rules()
 
 
-# -- 5.2 media nodes and IIIF ------------------------------------------------------------------------
+# -- 9.1 manifest-only associatedMedia ----------------------------------------------------------------
 
 
-def test_image_media_nodes(source, config):
-    builder, record, out, _ = build(source, config, "6343")
-    builder.add_media(record)
-    nodes = media_nodes(out, record.subject)
-    assert len(nodes) == 3  # the fixture keeps 3 of the item's media
-    contents = {out.value(n, SDO.contentUrl) for n in nodes}
-    assert URIRef(SITE + "files/original/6343/MU_KPA_121_deel_2_-_0001.jpg") in contents
-    for node in nodes:
-        assert set(out.objects(node, RDF.type)) == {SDO.ImageObject, SDO.MediaObject}
-        assert set(out.objects(node, SDO.license)) == {CC_BY}
-        content = str(out.value(node, SDO.contentUrl))
-        thumbnail = str(out.value(node, SDO.thumbnailUrl))
-        assert isinstance(out.value(node, SDO.contentUrl), URIRef)
-        assert thumbnail == content.replace("/files/original/", "/files/medium/")
-
-
-def test_non_image_media_and_png_thumbnail(source, config):
-    builder, record, out, _ = build(source, config, "900002")
-    builder.add_media(record)
-    by_content = {str(out.value(n, SDO.contentUrl)): n for n in media_nodes(out, record.subject)}
-    pdf = by_content[SITE + "files/original/fed321cba.pdf"]
-    png = by_content[SITE + "files/original/abc123def.png"]
-    assert set(out.objects(pdf, RDF.type)) == {SDO.MediaObject}
-    assert set(out.objects(png, RDF.type)) == {SDO.ImageObject, SDO.MediaObject}
-    # Omeka thumbnails are always JPEGs.
-    assert out.value(png, SDO.thumbnailUrl) == URIRef(SITE + "files/medium/abc123def.jpg")
-
-
-def test_iiif_manifest_entry(source, config):
+def test_manifest_is_the_only_associated_media(source, config):
     builder, record, out, _ = build(source, config, "6343")
     builder.add_media(record)
     manifest = URIRef(SITE + "iiif/3/6343/manifest")
-    assert (record.subject, SDO.associatedMedia, manifest) in out
+    assert list(out.objects(record.subject, SDO.associatedMedia)) == [manifest]
     assert out.value(manifest, SDO.encodingFormat) == Literal(IIIF_ENCODING_FORMAT)
     assert set(out.objects(manifest, SDO.license)) == {CC_BY}
 
 
-def test_no_iiif_without_template(source, config):
-    config = dataclasses.replace(config, media=dataclasses.replace(config.media, iiif_manifest_template=None))
-    builder, record, out, _ = build(source, config, "6343")
+def test_no_nodes_for_individual_media(source, config):
+    builder, record, out, _ = build(source, config, "900002")  # an image and a PDF media
     builder.add_media(record)
-    assert all(isinstance(n, BNode) for n in out.objects(record.subject, SDO.associatedMedia))
+    assert not any(isinstance(o, BNode) for o in out.objects())
+    assert not set(out.predicates()) & {SDO.contentUrl, SDO.thumbnailUrl}
+    assert not set(out.objects(None, RDF.type)) & {SDO.ImageObject, SDO.MediaObject}
+    assert list(out.objects(record.subject, SDO.associatedMedia)) == [URIRef(SITE + "iiif/3/900002/manifest")]
 
 
-def test_no_media_no_license_event(source, config):
-    # A record without media gets no associatedMedia and no default-license event.
+def test_no_manifest_template_no_associated_media(source, config):
+    config = dataclasses.replace(config, media=dataclasses.replace(config.media, iiif_manifest_template=None))
+    builder, record, out, report = build(source, config, "101000")
+    builder.add_media(record)
+    assert len(out) == 0
+    assert r.FALLBACK_DEFAULT_LICENSE not in report.rules()
+
+
+def test_item_without_media_gets_no_associated_media(source, config):
     item = SelectedItem(URIRef(API + "items/2214"), "2214", config.templates["Book"])
     record = Record(item, "ark:/x", URIRef("https://n2t.net/ark:/x"))
     report = Report()
     out = Graph()
     MediaBuilder(source, config, report, out).add_media(record)
     assert len(out) == 0 and report.events == []
-
-
-def test_dump_thumbnail_urls_when_enabled(config):
-    from lds2apnde.load import SourceGraph
-    from rdflib import Dataset
-
-    ds = Dataset(default_union=True)
-    item, media, holder = URIRef(API + "items/1"), URIRef(API + "media/2"), BNode("tn")
-    triples = [
-        (item, O.media, media),
-        (media, O.media_type, Literal("image/jpeg")),
-        (media, O.filename, Literal("abc.jpg")),
-        (media, O.thumbnail_urls, holder),
-        (holder, O.medium, Literal("https://example.org/thumb/medium/abc.jpg")),
-    ]
-    for triple in triples:
-        ds.add(triple)
-    source = SourceGraph(ds, {t: i for i, t in enumerate(triples)})
-    media_config = dataclasses.replace(config.media, use_dump_thumbnail_urls=True)
-    config = dataclasses.replace(config, media=media_config)
-    record = Record(SelectedItem(item, "1", config.templates["Book"]), "ark:/1", URIRef("https://n2t.net/ark:/1"))
-    builder = MediaBuilder(source, config, Report(), Graph())
-    assert builder.thumbnail_url(record, media) == URIRef("https://example.org/thumb/medium/abc.jpg")
-    # Without a usable value in the dump, the template is used.
-    ds.remove((holder, O.medium, None))
-    assert builder.thumbnail_url(record, media) == URIRef(SITE + "files/medium/abc.jpg")

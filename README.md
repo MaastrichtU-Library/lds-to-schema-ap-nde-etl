@@ -7,7 +7,7 @@ iteration converts items made with the `Book` resource template.
 The LDS dump mirrors the Omeka API: `/api/items/{id}` subjects, `o:*` housekeeping triples, untyped
 literals and bare authority URIs. `lds2apnde` turns each Book item into a `schema:CreativeWork` +
 `schema:Book` record with an ARK-based URI, language-tagged literals, Person/Place/DefinedTerm nodes,
-identifiers, dates, dataset membership and licensed media. The output can be loaded into GraphDB or
+identifiers, dates, dataset membership and a licensed link to the item's IIIF manifest. The output can be loaded into GraphDB or
 QLever. The tool works offline and does not need a running Omeka S instance.
 
 ## Install
@@ -64,12 +64,10 @@ absolute IRIs; built-in prefixes are `schema` (`https://schema.org/`), `o`, `dc`
 |---|---|---|
 | `default_language` | yes | language tag for literals that have none |
 | `dataset_uri` | yes (or `--dataset-uri`) | n2t URI of the LDS dataset item's ARK; every record is `schema:isPartOf` it |
-| `default_media_license` | yes | license for media whose item license cannot be resolved |
+| `default_media_license` | yes | license for the IIIF manifest when the item license cannot be resolved |
 | `ark_resolver` | no | prefix for record URIs (default `https://n2t.net/`) |
 | `license_map` | no | item license value (canonical IRI or literal) → license URI |
-| `media.thumbnail_url_template` | no | `thumbnailUrl` template; placeholders `{filename}`, `{stem}`, `{media_id}`, `{item_id}` |
-| `media.use_dump_thumbnail_urls`, `media.dump_thumbnail_size` | no | read `thumbnailUrl` from `o:thumbnail_urls` (falls back to the template) |
-| `media.iiif_manifest_template` | no | IIIF manifest URL; placeholders `{item_id}`, `{ark}` |
+| `media.iiif_manifest_template` | no | IIIF manifest URL, the record's only `associatedMedia`; placeholders `{item_id}`, `{ark}`. Without it no record gets `associatedMedia` |
 | `named_graph` | no | graph IRI for all triples (N-Quads only) |
 | `templates.<label>.types` | yes | record classes, e.g. `[schema:CreativeWork, schema:Book]` |
 | `templates.<label>.fields` | yes | `source: {to: target, as: shape}`; `type` for agents, `property_id` for `property_value` |
@@ -88,7 +86,7 @@ Items are selected by the `o:label` of their resource template. Value shapes:
 | `date` | at most one date: `xsd:gYear`, `xsd:gYearMonth`, `xsd:date` or `edtf:EDTF` |
 
 Built in, not configured: the ARK (`schema:identifier` and the record URI), `sdDatePublished` (from
-`o:modified`) and `associatedMedia` (from `o:media`).
+`o:modified`) and `associatedMedia` (the IIIF manifest, for items with `o:media`).
 
 ## Decisions in short
 
@@ -112,7 +110,10 @@ The full rationale is in `openspec/changes/lds-to-schema-ap-nde-etl/design.md`.
   and STCN URIs are kept as they are.
 - **Dates.** `sdDatePublished` comes from `o:modified`, or from `o:created` for items that were never
   modified (reported). `dateCreated` comes from `datePublished`; uninterpretable values are reported.
-- **Licenses.** For media, the item's `schema:license` is resolved: a mapped or known license URI,
+- **Media.** A record with media gets exactly one `associatedMedia`: its IIIF Presentation 3 manifest,
+  with `encodingFormat` and a license. Individual Omeka media are not emitted as `ImageObject` or
+  `MediaObject` nodes; the manifest already lists them. Records without media get no `associatedMedia`.
+- **Licenses.** For the manifest, the item's `schema:license` is resolved: a mapped or known license URI,
   then an Omeka license item's `cc:attributionURL`, then a mapped literal. Otherwise the placeholder
   `http://rightsstatements.org/vocab/UND/1.0/` ("Copyright Undetermined") is used, and every such
   item is listed in the run report until the license policy is settled.
@@ -130,7 +131,7 @@ The full rationale is in `openspec/changes/lds-to-schema-ap-nde-etl/design.md`.
 | `dropped: duplicate term label` | a term URI has more than one label in a language |
 | `dropped: URI value without label` | a URI in a literal field has no label |
 | `fallback: unlabelled term URI` | a term node's name falls back to its URI |
-| `fallback: default media license` | an item's media get `default_media_license` |
+| `fallback: default media license` | an item's IIIF manifest gets `default_media_license` |
 | `fallback: sdDatePublished from o:created` | the item has no `o:modified` |
 | `missing: no o:modified or o:created` | the record gets no `sdDatePublished` |
 | `dropped: uninterpretable date` / `dropped: extra date` | a `datePublished` value is not used |
@@ -140,27 +141,23 @@ The full rationale is in `openspec/changes/lds-to-schema-ap-nde-etl/design.md`.
 ## Known limitations
 
 - **The sample dump is blank-node-corrupted.** `data/sample-data/roman-villas.ttl` predates the LDS
-  fix `c417421`: all its media share one `o:thumbnail_urls` node. That is why `thumbnailUrl` comes from
-  a URL template. The sample should be regenerated with the fixed module.
-- **`o:thumbnail_urls` may stay unusable.** Omeka's thumbnail keys (`large`, `medium`, `square`) have
-  no vocabulary in the JSON-LD context, so they may be lost when LDS converts JSON-LD to N-Triples,
-  even after the fix. Check a regenerated dump before switching `use_dump_thumbnail_urls` on.
+  fix `c417421`: all its media share one `o:thumbnail_urls` node. This does not affect the output,
+  since individual media are not emitted, but the sample should be regenerated with the fixed module.
+- **No direct thumbnail.** Portals have to read the IIIF manifest to show an image. A `MediaObject`
+  for the item's primary media could be added later if needed (design D8).
 - **Titles in Latin or Dutch come out as `@en`.** Omeka values have no language tags yet. Once they
   are tagged in Omeka, the tool picks the tags up automatically.
 - **Creator typing is a per-field default.** A corporate author is typed `schema:Person`; printers and
   contributors are untyped.
 - **Book only.** Other resource templates need their own entry under `templates`.
 
-## Media URL templates
+## IIIF manifest URL template
 
-The templates in `config.example.yaml` were checked against the live site
-(`https://digitalcollections.library.maastrichtuniversity.nl`) on 2026-12-01 with HEAD requests:
+The template in `config.example.yaml` was checked against the live site
+(`https://digitalcollections.library.maastrichtuniversity.nl`) on 2026-12-01 with a HEAD request:
 
 | Template | Example | Result |
 |---|---|---|
-| `thumbnail_url_template: …/files/medium/{stem}.jpg` | `files/medium/6343/MU_KPA_121_deel_2_-_0001.jpg` (media 6514 of item 6343) | 200, `image/jpeg` |
 | `iiif_manifest_template: …/iiif/3/{item_id}/manifest` | `iiif/3/6343/manifest` | 200, `application/ld+json; profile=http://iiif.io/api/presentation/3/context.json` |
 
 The IIIF manifest is keyed by the Omeka item id; `iiif/3/ark:/…/manifest` returns 404.
-Omeka always writes thumbnails as `.jpg`, also for PNG or TIFF originals, which is why the template
-ends in `.jpg`. The sample dump has no non-JPEG media, so that case could not be checked live.

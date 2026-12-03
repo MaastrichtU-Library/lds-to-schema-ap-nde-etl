@@ -26,17 +26,9 @@ license_map:
   "CC0": http://creativecommons.org/publicdomain/zero/1.0/
 
 media:
-  # Omeka writes thumbnails as files/<size>/<storage id>.jpg, where o:filename is <storage id>.<ext>.
-  # Placeholders: {filename}, {stem} (filename without extension), {media_id}, {item_id}.
-  # Checked against the live site on 2026-12-01.
-  thumbnail_url_template: https://digitalcollections.library.maastrichtuniversity.nl/files/medium/{stem}.jpg
-  # Read thumbnailUrl from o:thumbnail_urls in the dump instead of the template. Leave false for
-  # dumps made before the LDS blank-node fix (c417421). Falls back to the template when the dump
-  # has no usable value.
-  use_dump_thumbnail_urls: false
-  dump_thumbnail_size: medium
-  # IIIF Presentation 3 manifest per item (IiifServer). Placeholders: {item_id} (Omeka id), {ark}.
-  # Checked against the live site on 2026-12-01. Remove to emit no manifest entry.
+  # Each record with media gets one schema:associatedMedia: its IIIF Presentation 3 manifest
+  # (IiifServer). Individual media are not emitted (D8). Placeholders: {item_id} (Omeka id), {ark}.
+  # Checked against the live site on 2026-12-01. Remove to emit no associatedMedia at all.
   iiif_manifest_template: https://digitalcollections.library.maastrichtuniversity.nl/iiif/3/{item_id}/manifest
 
 # Optional: put all output triples in this named graph (N-Quads output only).

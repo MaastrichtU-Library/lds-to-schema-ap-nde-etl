@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from rdflib import URIRef
+from rdflib import BNode, URIRef
 from rdflib.namespace import RDF
 
 from lds2apnde.convert import convert
@@ -28,6 +28,15 @@ def test_item_6343_has_exactly_the_mapped_predicates(source, config):
     }
     assert set(out.objects(MERCATOR, RDF.type)) == {SDO.CreativeWork, SDO.Book}
     assert set(out.objects(MERCATOR, SDO.isPartOf)) == {URIRef(DATASET_URI)}
+    manifest = URIRef("https://digitalcollections.library.maastrichtuniversity.nl/iiif/3/6343/manifest")
+    assert list(out.objects(MERCATOR, SDO.associatedMedia)) == [manifest]
+
+
+def test_no_per_media_nodes(source, config):
+    out = convert(source, config, Report())
+    assert not any(isinstance(o, BNode) for o in out.objects(None, SDO.associatedMedia))
+    assert not set(out.objects(None, RDF.type)) & {SDO.ImageObject, SDO.MediaObject}
+    assert not set(out.predicates()) & {SDO.contentUrl, SDO.thumbnailUrl}
 
 
 def test_profile_only(source, config):
@@ -35,7 +44,7 @@ def test_profile_only(source, config):
     predicates = set(out.predicates())
     assert not any(str(p).startswith(str(O)) for p in predicates)
     assert not {SDO.publisher, SDO.bookEdition, SDO.inLanguage, SDO.volumeNumber, SDO.relatedLink} & predicates
-    # schema:license appears only on media, never on the record itself.
+    # schema:license appears only on the IIIF manifest, never on the record itself.
     assert (MERCATOR, SDO.license, None) not in out
     # 900002 has a literal schema:isPartOf "Some series": not passed through.
     synthetic = URIRef("https://n2t.net/ark:/27364/abc")

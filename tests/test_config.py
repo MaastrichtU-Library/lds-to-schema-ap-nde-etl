@@ -72,7 +72,7 @@ def test_unknown_prefix(config_data):
 
 
 def test_unknown_url_placeholder(config_data):
-    config_data["media"]["thumbnail_url_template"] = "https://example.org/{nope}.jpg"
+    config_data["media"]["iiif_manifest_template"] = "https://example.org/iiif/{nope}/manifest"
     with pytest.raises(ConfigError, match="nope"):
         parse_config(config_data)
 
@@ -87,3 +87,10 @@ def test_mapping_change_in_config(config_data):
 def test_config_file_not_found(tmp_path):
     with pytest.raises(ConfigError, match="not found"):
         load_config(tmp_path / "missing.yaml")
+
+
+def test_removed_thumbnail_keys_are_ignored(config_data):
+    config_data["media"]["thumbnail_url_template"] = "https://example.org/{stem}.jpg"
+    config_data["media"]["use_dump_thumbnail_urls"] = True
+    config = parse_config(config_data)
+    assert config.media.iiif_manifest_template.endswith("/iiif/3/{item_id}/manifest")

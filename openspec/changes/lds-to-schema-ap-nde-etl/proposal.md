@@ -10,8 +10,8 @@ The Linked DataSets (LDS) module exports Omeka S datasets as RDF dumps that mirr
 - Output is **profile-only**: only properties defined by SCHEMA-AP-NDE are emitted. A future iteration may switch to "combined, with an explicit drop-list" (§3.2.2 of the standard).
 - Authority URIs are canonicalised to the form the NDE Network of Terms uses (Wikidata entity URIs, `http://creativecommons.org/…/` licenses, `http://www.geonames.org/{id}`).
 - Item subjects are rewritten from `/api/items/{id}` to `https://n2t.net/` + the item's ARK (`dc:identifier` matching `^ark:/`). Items without an ARK are skipped.
-- A YAML config file controls the default language, the dataset URI, template selection, field-to-property mapping, creator typing, license lookup, the default media license and media URL templates.
-- Every Book item is reshaped into a `schema:CreativeWork` + `schema:Book` record with language-tagged literals, Person/Organization/Place/DefinedTerm nodes, `PropertyValue` identifiers, `sdDatePublished`, `isPartOf` the dataset, and `associatedMedia` (ImageObject/MediaObject plus the IIIF manifest).
+- A YAML config file controls the default language, the dataset URI, template selection, field-to-property mapping, creator typing, license lookup, the default license and the IIIF manifest URL template.
+- Every Book item is reshaped into a `schema:CreativeWork` + `schema:Book` record with language-tagged literals, Person/Organization/Place/DefinedTerm nodes, `PropertyValue` identifiers, `sdDatePublished`, `isPartOf` the dataset, and one `associatedMedia` link to the item's IIIF manifest, with its license. Individual Omeka media are not emitted as separate media objects; the manifest already lists them.
 - A run report lists every fallback or lossy rule that was applied: skipped items, default licenses, dropped duplicate values and unresolved labels.
 - Each run writes its results into a new timestamped subfolder of an `output/` folder at the repository root (for example `output/2026-12-01_143005/`), which holds both the converted dump and the run report. Earlier runs are never overwritten. The run folders are gitignored.
 - Optional SHACL validation against a vendored, pinned copy of the NDE SHACL shapes.
@@ -29,6 +29,6 @@ The Linked DataSets (LDS) module exports Omeka S datasets as RDF dumps that mirr
 ## Impact
 
 - New code: the root of this repository (`lds-to-schema-ap-nde-etl`, its own git repository, which also holds this OpenSpec change). Python ≥ 3.12 with `rdflib`, `pyyaml`, `pyshacl` and `pytest` in a venv. No dependency on the running Docker stack.
-- Inputs: LDS dumps produced by the `Omeka-S-Module-LinkedDataSets` module (a separate repository). The sample `data/sample-data/roman-villas.ttl` predates the blank-node fix (`c417421`), so its media thumbnail data is unusable. The sample should be regenerated with the fixed module.
+- Inputs: LDS dumps produced by the `Omeka-S-Module-LinkedDataSets` module (a separate repository). The sample `data/sample-data/roman-villas.ttl` predates the blank-node fix (`c417421`), so its media thumbnail data is unusable. This no longer affects the output, because individual media are not emitted, but the sample should still be regenerated with the fixed module.
 - Reference: `Book.json` from the `omekas-resource-templates` repository, `data/docs/SCHEMA-AP-NDE standard v1.11.html`.
 - Data quality follow-ups outside this change: language tags on Omeka values, merging multiple `name` values, and the license policy (placeholder UND).

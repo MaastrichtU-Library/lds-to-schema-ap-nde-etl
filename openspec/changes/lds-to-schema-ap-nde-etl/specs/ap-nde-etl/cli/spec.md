@@ -18,7 +18,7 @@ The tool SHALL run as a standalone command that takes an input dump path and a c
 - **THEN** the tool prints an error naming the file and exits with a non-zero status, without creating a run folder
 
 ### Requirement: Configuration file
-The tool SHALL read a YAML config file that defines at least: `default_language`, `dataset_uri`, `default_media_license`, the license map, media URL settings, and per-template field mappings (source field → target property, value shape and, for agents, default type). Missing required keys or unknown value shapes SHALL cause a clear error before any processing. A documented example config SHALL be provided.
+The tool SHALL read a YAML config file that defines at least: `default_language`, `dataset_uri`, `default_media_license`, the license map, the IIIF manifest URL template, and per-template field mappings (source field → target property, value shape and, for agents, default type). Missing required keys or unknown value shapes SHALL cause a clear error before any processing. A documented example config SHALL be provided.
 
 #### Scenario: Missing dataset URI
 - **WHEN** the config has no `dataset_uri` and no `--dataset-uri` flag is given
