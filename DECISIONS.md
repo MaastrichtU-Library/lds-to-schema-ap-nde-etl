@@ -1,6 +1,6 @@
 # Decisions in short
 
-The full rationale is in [`openspec/changes/lds-to-schema-ap-nde-etl/design.md`](openspec/changes/lds-to-schema-ap-nde-etl/design.md).
+The full rationale is in [`openspec/changes/archive/2026-12-09-lds-to-schema-ap-nde-etl/design.md`](openspec/changes/archive/2026-12-09-lds-to-schema-ap-nde-etl/design.md).
 
 - **Profile-only.** Only SCHEMA-AP-NDE properties produced by the mapping are written. `publisher`,
   `inLanguage`, `bookEdition`, the WorldCat `sameAs` link and all `o:*` triples are dropped.
