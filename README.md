@@ -62,8 +62,9 @@ lds2apnde /path/to/rdf/inputfile.ttl --config config.yaml --validate
 # Or, when overriding the dataset URI for this run:
 lds2apnde /path/to/rdf/inputfile.ttl --config config.yaml --dataset-uri https://n2t.net/ark:/<YOUR NAAN>/<ARK PID> --validate
 
-# Example command with sample data
-# lds2apnde data/sample-data/roman-villas.ttl --config config.yaml --dataset-uri https://n2t.net/ark:/27364/d1AbgBH --validate
+# Example commands with sample data
+# lds2apnde data/sample-data/greek-villas_v0.2-pl4.ttl --config config.yaml --dataset-uri https://n2t.net/ark:/99999/a1geAJ7 --validate
+# lds2apnde data/sample-data/greek-villas_v0.2-pl4.ttl -f turtle --config config.yaml --dataset-uri https://n2t.net/ark:/99999/a1geAJ7 --validate
 ```
 
 ### Output folder

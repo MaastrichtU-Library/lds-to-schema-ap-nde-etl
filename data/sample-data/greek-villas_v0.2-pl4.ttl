@@ -1,0 +1,1026 @@
+@prefix o: <http://omeka.org/s/vocabs/o#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix cc: <http://creativecommons.org/ns#> .
+
+<http://omeka.local/api/properties/767>
+  a o:Property ;
+  o:comment "The language of the content or performance or used in an action. Please use one of the language codes from the [IETF BCP 47 standard](http://tools.ietf.org/html/bcp47). See also [[availableLanguage]]."^^xsd:string ;
+  o:id 767 ;
+  o:label "inLanguage"^^xsd:string ;
+  o:local_name "inLanguage"^^xsd:string ;
+  o:term "schema:inLanguage"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/vocabularies/6>
+  o:id 6 ;
+  a o:Vocabulary ;
+  o:comment "Info: https://schema.org/docs/developers.html"^^xsd:string ;
+  o:label "Schema.org"^^xsd:string ;
+  o:namespace_uri "https://schema.org/"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:prefix "schema"^^xsd:string .
+
+<http://omeka.local/api/properties/1408>
+  a o:Property ;
+  o:comment "The illustrator of the book."^^xsd:string ;
+  o:id 1408 ;
+  o:label "illustrator"^^xsd:string ;
+  o:local_name "illustrator"^^xsd:string ;
+  o:term "schema:illustrator"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/media/29>
+  a o:Media ;
+  o:created "2026-12-08T11:51:58+00:00"^^xsd:dateTime ;
+  o:filename "20/MU_WA_24_A_12_-_0001.tif"^^xsd:string ;
+  o:id 29 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/20> ;
+  o:media_type "image/tiff"^^xsd:string ;
+  o:modified "2026-12-08T11:51:58+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/20/MU_WA_24_A_12_-_0001.tif"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "1436c1a219bededd1957a07843604a2196009e072f29711f1606f00cc38f0eb3"^^xsd:string ;
+  o:size 8872004 ;
+  o:source "MU WA 24 A 12 - 0001.tif"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/items/20>
+  o:id 20 ;
+  a o:Item, schema:Book ;
+  o:created "2026-12-08T10:21:53+00:00"^^xsd:dateTime ;
+  o:is_public true ;
+  o:item_set <http://omeka.local/api/item_sets/22> ;
+  o:media <http://omeka.local/api/media/29>, <http://omeka.local/api/media/30>, <http://omeka.local/api/media/31>, <http://omeka.local/api/media/32>, <http://omeka.local/api/media/33> ;
+  o:modified "2026-12-08T13:37:26+00:00"^^xsd:dateTime ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:primary_media <http://omeka.local/api/media/29> ;
+  o:resource_class <http://omeka.local/api/resource_classes/790> ;
+  o:resource_template <http://omeka.local/api/resource_templates/5> ;
+  o:site <http://omeka.local/api/sites/1> ;
+  o:title "L. Ivnii Moderati Colvmellae de re rvstica libri XII"^^xsd:string ;
+  dc:identifier "ark:/99999/a1IwfVE"^^xsd:string ;
+  bibo:shortDescription "498 p."@en, "in-8"@en ;
+  schema:author <http://www.wikidata.org/entity/Q318317> ;
+  schema:datePublished "1543"^^xsd:gYear ;
+  schema:description """Forms the third part of Robert Estienne's edition of the Libri de re rustica, 1543.
+
+Traditionally associated with the Scriptores rei rusticae.
+
+Printer's device on title page."""@en ;
+  schema:inLanguage <http://id.loc.gov/vocabulary/iso639-1/la> ;
+  schema:itemLocation "MU Lit L aI 10"@en ;
+  schema:keywords <http://www.wikidata.org/entity/Q134372282>, <http://www.wikidata.org/entity/Q10884>, "early works"^^xsd:string ;
+  schema:license <http://omeka.local/api/items/4> ;
+  schema:locationCreated <http://www.geonames.org/2988507> ;
+  schema:name "L. Ivnii Moderati Colvmellae de re rvstica libri XII"@la, "Eiusdem de arboribus liber separatus ab alijs."@la ;
+  schema:provider <http://www.wikidata.org/entity/Q15734302> ;
+  schema:publisher <https://www.wikidata.org/wiki/Q260921> ;
+  schema:sameAs <https://maastrichtuniversity.on.worldcat.org/oclc/1601037514> ;
+  schema:volumeNumber 1 .
+
+<http://omeka.local/api/users/1> o:id 1 .
+<http://omeka.local/api/properties/1>
+  a o:Property ;
+  o:comment "A name given to the resource."^^xsd:string ;
+  o:id 1 ;
+  o:label "Title"^^xsd:string ;
+  o:local_name "title"^^xsd:string ;
+  o:term "dcterms:title"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/1> .
+
+<http://omeka.local/api/vocabularies/1>
+  o:id 1 ;
+  a o:Vocabulary ;
+  o:comment "Basic resource metadata (DCMI Metadata Terms)"^^xsd:string ;
+  o:label "Dublin Core"^^xsd:string ;
+  o:namespace_uri "http://purl.org/dc/terms/"^^xsd:string ;
+  o:prefix "dcterms"^^xsd:string .
+
+<http://omeka.local/api/properties/1499>
+  a o:Property ;
+  o:comment "The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller."^^xsd:string ;
+  o:id 1499 ;
+  o:label "provider"^^xsd:string ;
+  o:local_name "provider"^^xsd:string ;
+  o:term "schema:provider"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1273>
+  a o:Property ;
+  o:comment "Genre of the creative work, broadcast channel or group."^^xsd:string ;
+  o:id 1273 ;
+  o:label "genre"^^xsd:string ;
+  o:local_name "genre"^^xsd:string ;
+  o:term "schema:genre"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/562>
+  a o:Property ;
+  o:comment "A secondary contributor to the CreativeWork or Event."^^xsd:string ;
+  o:id 562 ;
+  o:label "contributor"^^xsd:string ;
+  o:local_name "contributor"^^xsd:string ;
+  o:term "schema:contributor"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/276>
+  a o:Property ;
+  o:comment "The ISBN of the book."^^xsd:string ;
+  o:id 276 ;
+  o:label "isbn"^^xsd:string ;
+  o:local_name "isbn"^^xsd:string ;
+  o:term "schema:isbn"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/media/32>
+  a o:Media ;
+  o:created "2026-12-08T11:52:00+00:00"^^xsd:dateTime ;
+  o:filename "20/MU_WA_24_A_12_-_0004.tif"^^xsd:string ;
+  o:id 32 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/20> ;
+  o:media_type "image/tiff"^^xsd:string ;
+  o:modified "2026-12-08T11:52:00+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/20/MU_WA_24_A_12_-_0004.tif"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "1c19b78c4f0cd5ae27306e4a60b6e1ede049b4d684b579ea940553d4f6e5a023"^^xsd:string ;
+  o:size 15726562 ;
+  o:source "MU WA 24 A 12 - 0004.tif"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/properties/903>
+  a o:Property ;
+  o:comment "The author of this content or rating. Please note that author is special in that HTML 5 provides a special mechanism for indicating authorship via the rel tag. That is equivalent to this and may be used interchangeably."^^xsd:string ;
+  o:id 903 ;
+  o:label "author"^^xsd:string ;
+  o:local_name "author"^^xsd:string ;
+  o:term "schema:author"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1441>
+  a o:Property ;
+  o:comment """Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an [[ArchiveComponent]] held by an [[ArchiveOrganization]]. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language.\\
+\\
+For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". """^^xsd:string ;
+  o:id 1441 ;
+  o:label "conditionsOfAccess"^^xsd:string ;
+  o:local_name "conditionsOfAccess"^^xsd:string ;
+  o:term "schema:conditionsOfAccess"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/resource_classes/1000>
+  a o:ResourceClass ;
+  o:comment "a set of requests/permissions to users of a Work, e.g. a copyright license, the public domain, information for distributors"^^xsd:string ;
+  o:id 1000 ;
+  o:label "License"^^xsd:string ;
+  o:local_name "License"^^xsd:string ;
+  o:term "cc:License"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/7> .
+
+<http://omeka.local/api/vocabularies/7>
+  o:id 7 ;
+  a o:Vocabulary ;
+  o:comment "Downloaded from https://creativecommons.org/ns# -> and click on 'RDF Schema'. Or use this direct URL https://creativecommons.org/schema.rdf"^^xsd:string ;
+  o:label "Creative Commons"^^xsd:string ;
+  o:namespace_uri "http://creativecommons.org/ns#"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:prefix "cc"^^xsd:string .
+
+<http://omeka.local/api/properties/858>
+  a o:Property ;
+  o:comment "The series to which this episode or season belongs."^^xsd:string ;
+  o:id 858 ;
+  o:label "partOfSeries"^^xsd:string ;
+  o:local_name "partOfSeries"^^xsd:string ;
+  o:term "schema:partOfSeries"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/vocabularies/3>
+  a o:Vocabulary ;
+  o:comment "Bibliographic metadata (BIBO)"^^xsd:string ;
+  o:id 3 ;
+  o:label "Bibliographic Ontology"^^xsd:string ;
+  o:namespace_uri "http://purl.org/ontology/bibo/"^^xsd:string ;
+  o:prefix "bibo"^^xsd:string .
+
+<http://omeka.local/api/properties/556>
+  a o:Property ;
+  o:comment "Date of first broadcast/publication."^^xsd:string ;
+  o:id 556 ;
+  o:label "datePublished"^^xsd:string ;
+  o:local_name "datePublished"^^xsd:string ;
+  o:term "schema:datePublished"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/116>
+  a o:Property ;
+  o:id 116 ;
+  o:label "shortDescription"^^xsd:string ;
+  o:local_name "shortDescription"^^xsd:string ;
+  o:term "bibo:shortDescription"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/3> .
+
+<http://omeka.local/api/properties/574>
+  a o:Property ;
+  o:comment "An abstract is a short description that summarizes a [[CreativeWork]]."^^xsd:string ;
+  o:id 574 ;
+  o:label "abstract"^^xsd:string ;
+  o:local_name "abstract"^^xsd:string ;
+  o:term "schema:abstract"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/791>
+  a o:Property ;
+  o:comment "The manufacturer of the product."^^xsd:string ;
+  o:id 791 ;
+  o:label "manufacturer"^^xsd:string ;
+  o:local_name "manufacturer"^^xsd:string ;
+  o:term "schema:manufacturer"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1430>
+  a o:Property ;
+  o:comment "Specifies the Person who edited the CreativeWork."^^xsd:string ;
+  o:id 1430 ;
+  o:label "editor"^^xsd:string ;
+  o:local_name "editor"^^xsd:string ;
+  o:term "schema:editor"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/resource_templates/6>
+  a o:ResourceTemplate ;
+  o:description_property <http://omeka.local/api/properties/738> ;
+  o:id 6 ;
+  o:label "General Collection"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:resource_class <http://omeka.local/api/resource_classes/692> ;
+  o:resource_template_property [
+    o:alternate_label "Title"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required true ;
+    o:property <http://omeka.local/api/properties/1451>
+  ], [
+    o:alternate_label "Description"^^xsd:string ;
+    o:is_private false ;
+    o:is_required true ;
+    o:property <http://omeka.local/api/properties/738>
+  ], [
+    o:alternate_label "Date"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/556>
+  ], [
+    o:alternate_label "Author"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/903>
+  ], [
+    o:alternate_label "Keywords"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/772>
+  ], [
+    o:alternate_label "Link to"^^xsd:string ;
+    o:data_type "uri"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1132>
+  ] ;
+  o:title_property <http://omeka.local/api/properties/1451> .
+
+<http://omeka.local/api/properties/738>
+  o:id 738 ;
+  a o:Property ;
+  o:comment "A description of the item."^^xsd:string ;
+  o:label "description"^^xsd:string ;
+  o:local_name "description"^^xsd:string ;
+  o:term "schema:description"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/resource_classes/692>
+  o:id 692 ;
+  a o:ResourceClass ;
+  o:comment "A collection of items, e.g. creative works or products."^^xsd:string ;
+  o:label "Collection"^^xsd:string ;
+  o:local_name "Collection"^^xsd:string ;
+  o:term "schema:Collection"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1451>
+  o:id 1451 ;
+  a o:Property ;
+  o:comment "The name of the item."^^xsd:string ;
+  o:label "name"^^xsd:string ;
+  o:local_name "name"^^xsd:string ;
+  o:term "schema:name"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/772>
+  o:id 772 ;
+  a o:Property ;
+  o:comment "Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property."^^xsd:string ;
+  o:label "keywords"^^xsd:string ;
+  o:local_name "keywords"^^xsd:string ;
+  o:term "schema:keywords"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1132>
+  o:id 1132 ;
+  a o:Property ;
+  o:comment "URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website."^^xsd:string ;
+  o:label "sameAs"^^xsd:string ;
+  o:local_name "sameAs"^^xsd:string ;
+  o:term "schema:sameAs"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/item_sets/22>
+  a o:ItemSet, schema:Collection ;
+  o:created "2026-12-08T10:31:21+00:00"^^xsd:dateTime ;
+  o:id 22 ;
+  o:is_open false ;
+  o:is_public true ;
+  o:items <http://omeka.local/api/items?item_set_id=22> ;
+  o:modified "2026-12-08T10:31:21+00:00"^^xsd:dateTime ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:resource_class <http://omeka.local/api/resource_classes/692> ;
+  o:resource_template <http://omeka.local/api/resource_templates/6> ;
+  o:title "Greek villas dev"^^xsd:string ;
+  dc:identifier "ark:/99999/a1sTMh9"^^xsd:string ;
+  schema:description "Books about Greek villas in development environment"^^xsd:string ;
+  schema:name "Greek villas dev"^^xsd:string .
+
+<http://omeka.local/api/resources/8>
+  schema:isBasedOn <http://omeka.local/api/item_sets/22> ;
+  o:title "Greek villas dev"^^xsd:string .
+
+<http://omeka.local/api/resource_templates/5>
+  a o:ResourceTemplate ;
+  o:description_property <http://omeka.local/api/properties/738> ;
+  o:id 5 ;
+  o:label "Book"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:resource_class <http://omeka.local/api/resource_classes/790> ;
+  o:resource_template_property [
+    o:alternate_label "Book title"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required true ;
+    o:property <http://omeka.local/api/properties/1451>
+  ], [
+    o:alternate_label "Author"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:ndeterms:wikipers"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/903>
+  ], [
+    o:alternate_label "Translator"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:ndeterms:wikipers"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1396>
+  ], [
+    o:alternate_label "Editor"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:ndeterms:wikipers"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1430>
+  ], [
+    o:alternate_label "Illustrator"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:ndeterms:wikipers"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1408>
+  ], [
+    o:alternate_label "Contributor"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:ndeterms:wikipers"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/562>
+  ], [
+    o:alternate_label "Description"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/738>
+  ], [
+    o:alternate_label "Place of publication"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:geonames:geonames"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1216>
+  ], [
+    o:alternate_label "Publisher"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:ndeterms:wikiall"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1527>
+  ], [
+    o:alternate_label "Year of publication"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "numeric:timestamp"^^xsd:string, "numeric:interval"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/556>
+  ], [
+    o:alternate_label "Copyright year"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "numeric:timestamp"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/519>
+  ], [
+    o:alternate_label "Manufacturer"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:ndeterms:wikiall"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/791>
+  ], [
+    o:alternate_label "Physical Description"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/116>
+  ], [
+    o:alternate_label "Language"^^xsd:string ;
+    o:data_type "valuesuggest:lc:iso6391"^^xsd:string, "customvocab:1"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/767>
+  ], [
+    o:alternate_label "Edition"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/934>
+  ], [
+    o:alternate_label "Serial Title"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/858>
+  ], [
+    o:alternate_label "Volume"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/358>
+  ], [
+    o:alternate_label "ISBN"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/276>
+  ], [
+    o:alternate_label "Call number"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:geonames:geonames"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1394>
+  ], [
+    o:alternate_label "Abstract"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/574>
+  ], [
+    o:alternate_label "Keywords"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/772>
+  ], [
+    o:alternate_label "Geographic depiction"^^xsd:string ;
+    o:data_type "valuesuggest:geonames:geonames"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1636>
+  ], [
+    o:alternate_label "Genre"^^xsd:string ;
+    o:data_type "valuesuggest:lc:genreForms"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1273>
+  ], [
+    o:alternate_comment """Links to WorldCat, WikiData or WikiCommons go here.
+URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website."""^^xsd:string ;
+    o:alternate_label "Link to"^^xsd:string ;
+    o:data_type "uri"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1132>
+  ], [
+    o:alternate_label "Collection"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/800>
+  ], [
+    o:alternate_label "Related Item"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "uri"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1522>
+  ], [
+    o:alternate_label "License"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "resource:item"^^xsd:string, "customvocab:2"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1574>
+  ], [
+    o:alternate_label "Access condition"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "numeric:timestamp"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1441>
+  ], [
+    o:alternate_label "Copyright"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1512>
+  ], [
+    o:alternate_label "Provider"^^xsd:string ;
+    o:data_type "literal"^^xsd:string, "valuesuggest:geonames:geonames"^^xsd:string, "valuesuggest:oclc:viaf"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1499>
+  ] ;
+  o:title_property <http://omeka.local/api/properties/1451> .
+
+<http://omeka.local/api/resource_classes/790>
+  o:id 790 ;
+  a o:ResourceClass ;
+  o:comment "A book."^^xsd:string ;
+  o:label "Book"^^xsd:string ;
+  o:local_name "Book"^^xsd:string ;
+  o:term "schema:Book"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1396>
+  o:id 1396 ;
+  a o:Property ;
+  o:comment "Organization or person who adapts a creative work to different languages, regional differences and technical requirements of a target market, or that translates during some event."^^xsd:string ;
+  o:label "translator"^^xsd:string ;
+  o:local_name "translator"^^xsd:string ;
+  o:term "schema:translator"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1216>
+  o:id 1216 ;
+  a o:Property ;
+  o:comment "The location where the CreativeWork was created, which may not be the same as the location depicted in the CreativeWork."^^xsd:string ;
+  o:label "locationCreated"^^xsd:string ;
+  o:local_name "locationCreated"^^xsd:string ;
+  o:term "schema:locationCreated"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1527>
+  o:id 1527 ;
+  a o:Property ;
+  o:comment "The publisher of the creative work."^^xsd:string ;
+  o:label "publisher"^^xsd:string ;
+  o:local_name "publisher"^^xsd:string ;
+  o:term "schema:publisher"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/519>
+  o:id 519 ;
+  a o:Property ;
+  o:comment "The year during which the claimed copyright for the CreativeWork was first asserted."^^xsd:string ;
+  o:label "copyrightYear"^^xsd:string ;
+  o:local_name "copyrightYear"^^xsd:string ;
+  o:term "schema:copyrightYear"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/934>
+  o:id 934 ;
+  a o:Property ;
+  o:comment "The edition of the book."^^xsd:string ;
+  o:label "bookEdition"^^xsd:string ;
+  o:local_name "bookEdition"^^xsd:string ;
+  o:term "schema:bookEdition"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/358>
+  o:id 358 ;
+  a o:Property ;
+  o:comment "Identifies the volume of publication or multi-part work; for example, \"iii\" or \"2\"."^^xsd:string ;
+  o:label "volumeNumber"^^xsd:string ;
+  o:local_name "volumeNumber"^^xsd:string ;
+  o:term "schema:volumeNumber"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1394>
+  o:id 1394 ;
+  a o:Property ;
+  o:comment "Current location of the item."^^xsd:string ;
+  o:label "itemLocation"^^xsd:string ;
+  o:local_name "itemLocation"^^xsd:string ;
+  o:term "schema:itemLocation"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1636>
+  o:id 1636 ;
+  a o:Property ;
+  o:comment "The location depicted or described in the content. For example, the location in a photograph or painting."^^xsd:string ;
+  o:label "contentLocation"^^xsd:string ;
+  o:local_name "contentLocation"^^xsd:string ;
+  o:term "schema:contentLocation"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/800>
+  o:id 800 ;
+  a o:Property ;
+  o:comment "Indicates an item or CreativeWork that this item, or CreativeWork (in some sense), is part of."^^xsd:string ;
+  o:label "isPartOf"^^xsd:string ;
+  o:local_name "isPartOf"^^xsd:string ;
+  o:term "schema:isPartOf"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1522>
+  o:id 1522 ;
+  a o:Property ;
+  o:comment "A link related to this web page, for example to other related web pages."^^xsd:string ;
+  o:label "relatedLink"^^xsd:string ;
+  o:local_name "relatedLink"^^xsd:string ;
+  o:term "schema:relatedLink"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1574>
+  o:id 1574 ;
+  a o:Property ;
+  o:comment "A license document that applies to this content, typically indicated by URL."^^xsd:string ;
+  o:label "license"^^xsd:string ;
+  o:local_name "license"^^xsd:string ;
+  o:term "schema:license"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/1512>
+  o:id 1512 ;
+  a o:Property ;
+  o:comment "The party holding the legal copyright to the CreativeWork."^^xsd:string ;
+  o:label "copyrightHolder"^^xsd:string ;
+  o:local_name "copyrightHolder"^^xsd:string ;
+  o:term "schema:copyrightHolder"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/6> .
+
+<http://omeka.local/api/properties/48>
+  a o:Property ;
+  o:comment "A bibliographic reference for the resource."^^xsd:string ;
+  o:id 48 ;
+  o:label "Bibliographic Citation"^^xsd:string ;
+  o:local_name "bibliographicCitation"^^xsd:string ;
+  o:term "dcterms:bibliographicCitation"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/1> .
+
+<http://omeka.local/api/properties/4>
+  a o:Property ;
+  o:comment "An account of the resource."^^xsd:string ;
+  o:id 4 ;
+  o:label "Description"^^xsd:string ;
+  o:local_name "description"^^xsd:string ;
+  o:term "dcterms:description"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/1> .
+
+<http://omeka.local/api/media/26>
+  a o:Media ;
+  o:created "2026-12-08T11:51:34+00:00"^^xsd:dateTime ;
+  o:filename "21/MU_Kemp_1005_-_003.jpg"^^xsd:string ;
+  o:id 26 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/21> ;
+  o:media_type "image/jpeg"^^xsd:string ;
+  o:modified "2026-12-08T11:51:34+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/21/MU_Kemp_1005_-_003.jpg"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "ad656c699ffecf8302218f2754ec16d3a3f6cbc7238f8f6060b1968294e2fe76"^^xsd:string ;
+  o:size 4034470 ;
+  o:source "MU Kemp 1005 - 003.jpg"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/items/21>
+  o:id 21 ;
+  a o:Item, schema:Book ;
+  o:created "2026-12-08T10:21:53+00:00"^^xsd:dateTime ;
+  o:is_public true ;
+  o:item_set <http://omeka.local/api/item_sets/22> ;
+  o:media <http://omeka.local/api/media/24>, <http://omeka.local/api/media/25>, <http://omeka.local/api/media/26>, <http://omeka.local/api/media/27>, <http://omeka.local/api/media/28> ;
+  o:modified "2026-12-08T11:51:32+00:00"^^xsd:dateTime ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:primary_media <http://omeka.local/api/media/24> ;
+  o:resource_class <http://omeka.local/api/resource_classes/790> ;
+  o:resource_template <http://omeka.local/api/resource_templates/5> ;
+  o:site <http://omeka.local/api/sites/1> ;
+  o:title "Enarrationes vocvm priscarvm in libris de re rvstica"^^xsd:string ;
+  dc:identifier "ark:/99999/a1ABFLP"^^xsd:string ;
+  bibo:shortDescription "Niet gepag."@nl, "in-8."@nl ;
+  schema:author <http://www.wikidata.org/entity/Q604460> ;
+  schema:contributor <http://www.wikidata.org/entity/Q3071870> ;
+  schema:datePublished "1543"^^xsd:gYear ;
+  schema:genre <http://www.wikidata.org/entity/Q7137948>, "early works"^^xsd:string ;
+  schema:inLanguage <http://id.loc.gov/vocabulary/iso639-1/la> ;
+  schema:itemLocation "MU Lit L aI 10"@en ;
+  schema:keywords <http://www.wikidata.org/entity/Q7523718>, <http://www.wikidata.org/entity/Q11451>, "early works"^^xsd:string ;
+  schema:locationCreated <http://www.geonames.org/2988507> ;
+  schema:name "Enarrationes vocvm priscarvm in libris de re rvstica"@la, "Philippi Beroaldi in libros XIII Columellae annotationes : Aldus de dierum generibus, simulque de umbris, & horis, quae apud Palladium."@la ;
+  schema:provider <http://www.wikidata.org/entity/Q15734302> ;
+  schema:publisher <https://www.wikidata.org/wiki/Q260921> ;
+  schema:sameAs <https://maastrichtuniversity.on.worldcat.org/oclc/1601037735> ;
+  schema:volumeNumber 2 .
+
+<http://omeka.local/api/media/27>
+  a o:Media ;
+  o:created "2026-12-08T11:51:35+00:00"^^xsd:dateTime ;
+  o:filename "21/MU_Kemp_1005_-_004.jpg"^^xsd:string ;
+  o:id 27 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/21> ;
+  o:media_type "image/jpeg"^^xsd:string ;
+  o:modified "2026-12-08T11:51:35+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/21/MU_Kemp_1005_-_004.jpg"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "837074218acb61fe669af3e94322ad38aee280b987014722f044c7a4c23e3894"^^xsd:string ;
+  o:size 1024135 ;
+  o:source "MU Kemp 1005 - 004.jpg"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/media/33>
+  a o:Media ;
+  o:created "2026-12-08T11:52:01+00:00"^^xsd:dateTime ;
+  o:filename "20/MU_WA_24_A_12_-_0005.tif"^^xsd:string ;
+  o:id 33 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/20> ;
+  o:media_type "image/tiff"^^xsd:string ;
+  o:modified "2026-12-08T11:52:01+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/20/MU_WA_24_A_12_-_0005.tif"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "ed33a16cc7a44de9d60e04f84656fbe3f40ffe0b484dadf68429037ea1c725be"^^xsd:string ;
+  o:size 16506052 ;
+  o:source "MU WA 24 A 12 - 0005.tif"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/media/30>
+  a o:Media ;
+  o:created "2026-12-08T11:51:59+00:00"^^xsd:dateTime ;
+  o:filename "20/MU_WA_24_A_12_-_0002.tif"^^xsd:string ;
+  o:id 30 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/20> ;
+  o:media_type "image/tiff"^^xsd:string ;
+  o:modified "2026-12-08T11:51:59+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/20/MU_WA_24_A_12_-_0002.tif"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "395e0dd24e4e4b6957a2713754dbaf3eaa09202d5458a90183b6e12d2944d400"^^xsd:string ;
+  o:size 16262972 ;
+  o:source "MU WA 24 A 12 - 0002.tif"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/media/31>
+  o:id 31 ;
+  a o:Media ;
+  o:created "2026-12-08T11:51:59+00:00"^^xsd:dateTime ;
+  o:filename "20/MU_WA_24_A_12_-_0003.tif"^^xsd:string ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/20> ;
+  o:media_type "image/tiff"^^xsd:string ;
+  o:modified "2026-12-08T11:51:59+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/20/MU_WA_24_A_12_-_0003.tif"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "c04e47d0c16b32e1f7a3a589557f09ae97bd44caf36fd00fd6281e43a972f527"^^xsd:string ;
+  o:size 16085136 ;
+  o:source "MU WA 24 A 12 - 0003.tif"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/sites/1> o:id 1 .
+<http://www.wikidata.org/entity/Q318317>
+  o:label "Lucius Iunius Moderatus Columella"^^xsd:string ;
+  o:lang "la"^^xsd:string .
+
+<http://id.loc.gov/vocabulary/iso639-1/la> o:label "Latin"^^xsd:string .
+<http://www.wikidata.org/entity/Q134372282>
+  o:label "agriculture"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<http://www.wikidata.org/entity/Q10884>
+  o:label "trees"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<http://www.geonames.org/2988507>
+  o:label "Parisiis"^^xsd:string ;
+  o:lang "la"^^xsd:string .
+
+<http://www.wikidata.org/entity/Q15734302>
+  o:label "Maastricht University Library"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<https://www.wikidata.org/wiki/Q260921>
+  o:label "Ex officina Roberti Stephani"^^xsd:string ;
+  o:lang "la"^^xsd:string .
+
+<https://maastrichtuniversity.on.worldcat.org/oclc/1601037514>
+  o:label "WorldCat"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<http://omeka.local/api/resource_templates/2>
+  a o:ResourceTemplate ;
+  o:description_property <http://omeka.local/api/properties/4> ;
+  o:id 2 ;
+  o:label "CC-License"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:resource_class <http://omeka.local/api/resource_classes/1000> ;
+  o:resource_template_property [
+    o:alternate_label "Short Title / Abbreviation"^^xsd:string ;
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/48>
+  ], [
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1>
+  ], [
+    o:data_type "literal"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/4>
+  ], [
+    o:data_type "uri"^^xsd:string ;
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1639>
+  ], [
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1645>
+  ], [
+    o:is_private false ;
+    o:is_required false ;
+    o:property <http://omeka.local/api/properties/1646>
+  ] ;
+  o:title_property <http://omeka.local/api/properties/1> .
+
+<http://omeka.local/api/properties/1639>
+  o:id 1639 ;
+  a o:Property ;
+  o:label "attributionURL"^^xsd:string ;
+  o:local_name "attributionURL"^^xsd:string ;
+  o:term "cc:attributionURL"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/7> .
+
+<http://omeka.local/api/properties/1645>
+  o:id 1645 ;
+  a o:Property ;
+  o:label "permits"^^xsd:string ;
+  o:local_name "permits"^^xsd:string ;
+  o:term "cc:permits"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/7> .
+
+<http://omeka.local/api/properties/1646>
+  o:id 1646 ;
+  a o:Property ;
+  o:label "prohibits"^^xsd:string ;
+  o:local_name "prohibits"^^xsd:string ;
+  o:term "cc:prohibits"^^xsd:string ;
+  o:vocabulary <http://omeka.local/api/vocabularies/7> .
+
+<http://omeka.local/api/media/24>
+  a o:Media ;
+  o:created "2026-12-08T11:51:32+00:00"^^xsd:dateTime ;
+  o:filename "21/MU_Kemp_1005_-_001.jpg"^^xsd:string ;
+  o:id 24 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/21> ;
+  o:media_type "image/jpeg"^^xsd:string ;
+  o:modified "2026-12-08T11:51:32+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/21/MU_Kemp_1005_-_001.jpg"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "5db6901fa578fb9ceb3fb8223164de01fb5cd4b1735b46535545937509891f98"^^xsd:string ;
+  o:size 6338011 ;
+  o:source "MU Kemp 1005 - 001.jpg"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/media/28>
+  a o:Media ;
+  o:created "2026-12-08T11:51:36+00:00"^^xsd:dateTime ;
+  o:filename "21/MU_Kemp_1005_-_005.jpg"^^xsd:string ;
+  o:id 28 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/21> ;
+  o:media_type "image/jpeg"^^xsd:string ;
+  o:modified "2026-12-08T11:51:36+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/21/MU_Kemp_1005_-_005.jpg"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "f5a98aeb57b34e23c618ad09397c06daf0a1b9a6e8d1f2e1adc89cd2ab0fb3cd"^^xsd:string ;
+  o:size 2532499 ;
+  o:source "MU Kemp 1005 - 005.jpg"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://omeka.local/api/items/4>
+  a o:Item, cc:License ;
+  cc:attributionURL <https://creativecommons.org/licenses/by/4.0/> ;
+  cc:permits """You are free to:
+Share — copy and redistribute the material in any medium or format
+Adapt — remix, transform, and build upon the material
+for any purpose, even commercially."""^^xsd:string ;
+  cc:prohibits """Under the following terms:
+Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+
+No additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits."""^^xsd:string ;
+  o:created "2023-11-30T18:58:55+00:00"^^xsd:dateTime ;
+  o:id 4 ;
+  o:is_public true ;
+  o:item_set <http://omeka.local/api/item_sets/2> ;
+  o:modified "2023-11-30T18:59:56+00:00"^^xsd:dateTime ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:resource_class <http://omeka.local/api/resource_classes/1000> ;
+  o:resource_template <http://omeka.local/api/resource_templates/2> ;
+  o:title "Creative Common license - CC-BY"^^xsd:string ;
+  dc:bibliographicCitation "CC-BY"^^xsd:string ;
+  dc:identifier "ark:/99999/a1MGfH7"^^xsd:string ;
+  dc:title "Creative Common license - CC-BY"^^xsd:string .
+
+<http://omeka.local/api/resources/20>
+  schema:license <http://omeka.local/api/items/4> ;
+  o:title "L. Ivnii Moderati Colvmellae de re rvstica libri XII"^^xsd:string .
+
+<https://creativecommons.org/licenses/by/4.0/> o:label "Creative Commons website"^^xsd:string .
+<http://omeka.local/api/item_sets/2>
+  o:id 2 ;
+  a o:ItemSet, schema:Collection ;
+  o:created "2023-11-30T18:54:06+00:00"^^xsd:dateTime ;
+  o:is_open false ;
+  o:is_public true ;
+  o:items <http://omeka.local/api/items?item_set_id=2> ;
+  o:modified "2023-11-30T18:54:06+00:00"^^xsd:dateTime ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:resource_class <http://omeka.local/api/resource_classes/692> ;
+  o:title "CC-Licenses Collection"^^xsd:string ;
+  dc:identifier "ark:/99999/a12vpho"^^xsd:string ;
+  dc:title "CC-Licenses Collection"^^xsd:string .
+
+<http://omeka.local/api/media/25>
+  a o:Media ;
+  o:created "2026-12-08T11:51:33+00:00"^^xsd:dateTime ;
+  o:filename "21/MU_Kemp_1005_-_002.jpg"^^xsd:string ;
+  o:id 25 ;
+  o:ingester "upload"^^xsd:string ;
+  o:is_public true ;
+  o:item <http://omeka.local/api/items/21> ;
+  o:media_type "image/jpeg"^^xsd:string ;
+  o:modified "2026-12-08T11:51:33+00:00"^^xsd:dateTime ;
+  o:original_url "http://omeka.local/files/original/21/MU_Kemp_1005_-_002.jpg"^^xsd:string ;
+  o:owner <http://omeka.local/api/users/1> ;
+  o:renderer "file"^^xsd:string ;
+  o:sha256 "d6fbf8dba2d6c4f52e7aaefbcf9efbf004ba0a4ffabc4660f2e4e6bad2a4cf32"^^xsd:string ;
+  o:size 896054 ;
+  o:source "MU Kemp 1005 - 002.jpg"^^xsd:string ;
+  o:thumbnail_urls [ ] .
+
+<http://www.wikidata.org/entity/Q604460>
+  o:label "Georgius Merula"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<http://www.wikidata.org/entity/Q3071870>
+  o:label "Filippo Beroaldo"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<http://www.wikidata.org/entity/Q7137948>
+  o:label "dictionaries"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<http://www.wikidata.org/entity/Q7523718>
+  o:label "dictionaries"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<http://www.wikidata.org/entity/Q11451>
+  o:label "agriculture"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
+<https://maastrichtuniversity.on.worldcat.org/oclc/1601037735>
+  o:label "WorldCat"^^xsd:string ;
+  o:lang "en"^^xsd:string .
+
