@@ -1,13 +1,13 @@
 # lds2apnde
 
-Converts an RDF dump made by the Omeka S **Linked DataSets (LDS)** module into a dump that follows
-the **SCHEMA-AP-NDE v1.11** generic data model of the Dutch heritage network (NDE). This first
+Converts an RDF dump made by the Omeka S **Linked DataSets (LDS)** module ([this fork](https://github.com/mcoonen/Omeka-S-Module-LinkedDataSets) based on [upstream](https://github.com/netwerk-digitaal-erfgoed/Omeka-S-Module-LinkedDataSets)) into a dump that follows
+the **[SCHEMA-AP-NDE](https://docs.nde.nl/schema-profile/) v1.11** generic data model of the Dutch heritage network (NDE). This first
 iteration converts items made with the `Book` resource template.
 
 The LDS dump mirrors the Omeka API: `/api/items/{id}` subjects, `o:*` housekeeping triples, untyped
 literals and bare authority URIs. `lds2apnde` turns each Book item into a `schema:CreativeWork` +
 `schema:Book` record with an ARK-based URI, language-tagged literals, Person/Place/DefinedTerm nodes,
-identifiers, dates, dataset membership and a licensed link to the item's IIIF manifest. The output can be loaded into GraphDB or
+identifiers, dates, dataset membership and a licensed link to the item's IIIF manifest. The output can be loaded into a triple store, such as GraphDB or
 QLever. The tool works offline and does not need a running Omeka S instance.
 
 ## Table of contents
