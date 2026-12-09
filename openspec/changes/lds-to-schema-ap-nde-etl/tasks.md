@@ -42,8 +42,8 @@
 ## 8. Documentation and integration
 
 - [x] 8.1 Write `README.md`: purpose, install, usage (run from the repository root; results land in `output/<timestamp>/`), config reference, the decision summary (profile-only, language rule, duplicate rules, license placeholder) and the known limitations (blank-node-corrupted sample, `@en` titles). Verify that the documented commands run as written
-- [ ] 8.2 End-to-end check: convert the full `roman-villas.ttl` with `--validate` and a real `dataset_uri`, confirm that a new run folder under `output/` holds the dump and `report.csv`, with the 5 Book records, zero SHACL violations and an understandable run report, and load the N-Quads from that folder into a scratch repository in the developer's GraphDB or QLever. This last step is done by the developer, since Claude does not start services
-- [ ] 8.3 Ask the developer to regenerate the sample dump with the fixed LDS module (`c417421`), rerun 8.2 on it, and confirm the output still has one manifest per Book with media
+- [x] 8.2 End-to-end check: convert the full `roman-villas.ttl` with `--validate` and a real `dataset_uri`, confirm that a new run folder under `output/` holds the dump and `report.csv`, with the 5 Book records, zero SHACL violations and an understandable run report, and load the N-Quads from that folder into a scratch repository in the developer's GraphDB or QLever. This last step is done by the developer, since Claude does not start services
+- [x] 8.3 Ask the developer to regenerate the sample dump with the fixed LDS module, rerun 8.2 on it, and confirm the output still has one manifest per Book with media. The production dump `roman-villas.ttl` cannot be regenerated, and the LDS fix moved from `c417421` to the archived LDS changes `fix-blank-node-collision` and `fix-crawler-link-scope`. Instead the developer made representative items in the dev stack and dumped them with the old module (`data/sample-data/greek-villas_v0.2-pl2.ttl`) and the fixed module (`greek-villas_v0.2-pl4.ttl`); 8.2 was rerun on both
 
 ## 9. Manifest-only associatedMedia (D8, revised 2026-12-01)
 

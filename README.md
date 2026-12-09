@@ -163,9 +163,11 @@ The main mapping and design decisions are summarised in [DECISIONS.md](DECISIONS
 
 ## Known limitations
 
-- **The sample dump is blank-node-corrupted.** `data/sample-data/roman-villas.ttl` predates the LDS
-  fix `c417421`: all its media share one `o:thumbnail_urls` node. This does not affect the output,
-  since individual media are not emitted, but the sample should be regenerated with the fixed module.
+- **`roman-villas.ttl` predates the LDS fixes.** This production sample has merged blank nodes, which
+  do not affect the output because individual media are not emitted. It also holds Book items that are
+  not part of the dataset, and those do become records: the tool converts every Book item in the dump.
+  Use dumps made with the fixed module (version 0.2-pl4 and later), like `greek-villas_v0.2-pl4.ttl` (`greek-villas_v0.2-pl2.ttl` is
+  the same dev-stack data dumped with the old module).
 - **No direct thumbnail.** Portals have to read the IIIF manifest to show an image. A `MediaObject`
   for the item's primary media could be added later if needed (design D8).
 - **Titles in Latin or Dutch come out as `@en`.** Omeka values have no language tags yet. Once they
